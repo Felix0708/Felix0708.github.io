@@ -321,8 +321,7 @@ code {
   white-space: nowrap;
 }
 .ruler-item:hover .ruler-label,
-.ruler-item:focus-visible .ruler-label,
-.ruler-item.active .ruler-label {
+.ruler-item:focus-visible .ruler-label {
   opacity: 1;
   transform: translateX(0);
 }
@@ -1290,8 +1289,11 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
 .footer-links a:hover { color: var(--ink); }
 
 /* RESPONSIVE */
-@media (max-width: 1024px) {
+@media (max-width: 1360px) {
   .section-ruler { display: none; }
+}
+
+@media (max-width: 1024px) {
   .hero-grid,
   .entry-row {
     grid-template-columns: 1fr;
