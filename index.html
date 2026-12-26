@@ -485,8 +485,8 @@
 
               <div class="chip-group-label">주요 기술 <span class="print-hide">(클릭해 활용 확인)</span></div>
               <div class="chips">
-                <button class="chip" type="button" aria-expanded="false" data-note="ATM 음성 챗봇 PoC에서 음성인식·Unity AR 연동 Python HTTP API를 직접 구현하고 Local SLM·RAG·TTS 검증을 AI 전공 팀원과 공동 수행했습니다.">Python · Local SLM · RAG</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="음성 질문 입력(STT)부터 VITS 계열 오픈소스 TTS(공동 검증)와 Unity AR 캐릭터 응답까지 엔드투엔드 데모로 연결했습니다.">STT · VITS TTS · Unity AR</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="ATM 음성 챗봇 PoC에서 음성인식·Unity AR 연동 Python HTTP API를 직접 구현하고, AI 전공 팀원과 LangChain·LlamaIndex를 활용한 RAG·LLM 파이프라인 구성·검증 및 Local SLM·TTS 평가를 공동 수행했습니다.">Python · LangChain · LlamaIndex</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="음성 질문 입력(STT)부터 Local SLM·Hybrid Search RAG·VITS 오픈소스 TTS(공동 검증)와 Unity AR 캐릭터 응답까지 엔드투엔드 데모로 연결했습니다.">Local SLM · STT · VITS TTS · Unity AR</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="ATM 지폐 카세트 장치별 차이를 처리하는 C# Windows 통신 라이브러리와 Java Android 단말 연결을 개발했습니다.">C# · Java(Android) · C++</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="React 입력→S3→AWS Lambda 음향 분석 처리 오류를 개선하고 C++ 추론 코드를 Python으로 이식해 동일 입력 일치 검증을 수행했습니다.">React · AWS Lambda · YOLO</button>
               </div>
@@ -509,7 +509,7 @@
                   <div class="pipe-step">
                     <div class="step-kicker">팀원 공동</div>
                     <div class="step-name">Hybrid Search · Local SLM</div>
-                    <div class="step-sub">BM25+벡터 SQLite RAG · 4/8bit 양자화</div>
+                    <div class="step-sub">LangChain·LlamaIndex RAG 검증 · 4/8bit 양자화</div>
                   </div>
                   <div class="pipe-arrow" aria-hidden="true">→</div>
                   <div class="pipe-step is-direct">
@@ -530,7 +530,7 @@
                     <span class="acc-plus">+</span>
                   </summary>
                   <div class="acc-body">
-                    <p>1단계(모델·기술·UX 검증)와 2단계(사내 정보 기반 통합 PoC)로 나누고 난이도·의존관계·일정에 따라 백로그·공수·스프린트를 관리했습니다. 제한된 장비 메모리에서 일본어 질문 기준 답변 품질·응답 속도·모델 크기를 팀원과 비교하고 4/8bit 양자화와 Context·검색 건수를 조정했습니다.</p>
+                    <p>1단계(모델·기술·UX 검증)와 2단계(사내 정보 기반 통합 PoC)로 나누고 난이도·의존관계·일정에 따라 백로그·공수·스프린트를 관리했습니다. AI 전공 팀원과 <strong>LangChain·LlamaIndex를 활용해 RAG·LLM 연동 파이프라인을 구성·검증</strong>(BM25+벡터 Hybrid Search·SQLite RAG)하고, 제한된 장비 메모리에서 일본어 질문 기준 Local SLM 답변 품질·응답 속도·모델 크기를 비교하며 4/8bit 양자화와 Context·검색 건수를 조정했습니다.</p>
                     <p>사내 통합 데모 발표와 질의응답을 맡아 답변·음성 품질과 실행환경 성능의 한계를 후속 과제로 정리했으며, 이후 동사무소 데이터 현장 테스트용 시스템 설치·전달에 참여했습니다. <em>(상용 출시 전 PoC 검증 단계)</em></p>
                   </div>
                 </details>
