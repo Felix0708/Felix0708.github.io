@@ -120,8 +120,8 @@
               <span>사내 AI 플랫폼 (26.08)</span>
             </div>
             <div class="metric-item">
-              <strong>100+ 테스트</strong>
-              <span>공개 프로젝트 4종 검증</span>
+              <strong>110+ 테스트</strong>
+              <span>공개 프로젝트 5종 검증</span>
             </div>
           </div>
 
@@ -172,6 +172,7 @@
               <div class="evidence-links">
                 <a class="evidence-jump" href="#sb-dsdl">Splunk → DSDL 단독 제안 →</a>
                 <a class="evidence-jump" href="#sb-rag">공통 RAG 플러그인 통합 →</a>
+                <a class="evidence-jump" href="#koto-arch">SQLite-WASM 단일 코어 →</a>
               </div>
             </article>
 
@@ -185,6 +186,7 @@
               </p>
               <div class="evidence-links">
                 <a class="evidence-jump" href="#krjp-eval">Eval Harness 75%→91.7% →</a>
+                <a class="evidence-jump" href="#koto-eval">GraphRAG 18케이스 100% →</a>
                 <a class="evidence-jump" href="#st-fallback">다중 LLM 폴백·근거 검증 →</a>
                 <a class="evidence-jump" href="#rb-quality">전사 이상 검출·입력 격리 →</a>
               </div>
@@ -586,7 +588,7 @@
         <div class="eyebrow">SOLO PROJECTS · GITHUB PUBLIC</div>
         <h2 class="section-heading">개인 프로젝트</h2>
         <p class="section-desc">
-          회사 경력과 별도로 문제 정의·아키텍처·구현·자동 테스트·정량 검증 전 과정을 직접 수행해 GitHub에 공개한 코드베이스 4종입니다.
+          회사 경력과 별도로 문제 정의·아키텍처·구현·자동 테스트·정량 검증 전 과정을 직접 수행해 GitHub에 공개한 코드베이스 5종입니다.
         </p>
 
         <div class="entry-list">
@@ -740,10 +742,158 @@
             </div>
           </article>
 
-          <!-- 02. STOCK TRADING -->
+          <!-- 02. KOTOHUB -->
+          <article class="entry-row" id="proj-kotohub">
+            <div class="entry-left">
+              <div class="entry-period">02 · 2026.12 · Live · TypeScript 6,602줄 · 15개 소스/테스트</div>
+              <h3 class="entry-title">KotoHub <span style="font-size:15px;font-weight:500;color:var(--ink-muted);">言事 Hub</span></h3>
+              <div class="entry-subtitle">SQLite 3.55 WASM 온톨로지 · GraphRAG 18케이스 Eval · MCP · Local AI Bridge</div>
+              <p class="entry-summary">
+                문서(言·Obsidian)와 실행(事·Linear)을 하나의 Property Graph로 연결하는 Local-First 의사결정 워크스페이스입니다. 별도 백엔드 없이 브라우저 내 SQLite 3.55 WASM(<code>WITH RECURSIVE</code> CTE + FTS5)으로 영향도 분석·계보 추적을 수행하고, 로컬 AI 브리지(<code>Ollama · agy · codex · claude</code>) 및 MCP Stdio 서버와 동일한 <code>.sqlite</code> DB를 공유합니다.
+              </p>
+              <ul class="entry-meta-list">
+                <li><strong>검증:</strong> <code>vitest</code> 8 passed (SQLite-WASM 코어 · Stdio MCP E2E · 승인 강제 쓰기) · 18케이스 멀티홉 GraphRAG 정량 벤치마크 · GitHub Actions CI + Pages 자동 배포</li>
+              </ul>
+              <div class="entry-links">
+                <a class="ext-link live" href="https://felix0708.github.io/kotohub/" target="_blank" rel="noopener noreferrer">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>Live 웹 앱</span>
+                  <svg class="ico-stroke" aria-hidden="true"><use href="#icon-ext"></use></svg>
+                </a>
+                <a class="ext-link" href="https://github.com/Felix0708/kotohub" target="_blank" rel="noopener noreferrer">
+                  <svg class="ico" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub 저장소</span>
+                  <svg class="ico-stroke" aria-hidden="true"><use href="#icon-ext"></use></svg>
+                </a>
+              </div>
+              <div class="chip-group-label">핵심 기술 <span class="print-hide">(클릭해 설계 이유 확인)</span></div>
+              <div class="chips">
+                <button class="chip" type="button" aria-expanded="false" data-note="별도 그래프 DB 없이 공식 @sqlite.org/sqlite-wasm 3.55 단일 코어 위에 nodes·edges·append-only events 테이블과 WITH RECURSIVE CTE 영향도 분석·순환 의존성 감지를 구현했습니다.">SQLite 3.55 WASM · CTE</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="SQLite FTS5(BM25) + Dense Vector RRF 하이브리드 검색에 온톨로지 Recursive CTE 그래프 확장을 결합해 18개 멀티홉 시나리오에서 100% Recall을 달성했습니다.">Ontology GraphRAG · FTS5</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="웹에서 백업한 .sqlite 파일을 그대로 연결하는 Stdio MCP 서버(검색·영향도·진단·HITL 승인 쓰기)와 로컬 AI 브리지(Ollama/agy/codex/claude)를 제공합니다.">MCP Stdio · Local AI Bridge</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="IndexedDB 자동 저장, .sqlite 백업/복원, Obsidian [[relation:ID]] .md 내보내기/가져오기, 라이트/다크 모드를 GitHub Pages 정적 앱으로 배포했습니다.">React · TypeScript · IndexedDB</button>
+              </div>
+              <div class="chip-note" role="region" aria-live="polite"></div>
+            </div>
+
+            <div class="entry-right">
+              <div class="visual-card">
+                <div class="visual-title">
+                  <span>실제 배포 화면 · Local-First 온톨로지 워크스페이스 (GitHub Pages Live)</span>
+                  <span>SQLite 3.55 WASM · 0ms 브라우저 실행</span>
+                </div>
+                <figure class="shot-figure">
+                  <button
+                    type="button"
+                    class="shot-trigger"
+                    data-zoom-src="assets/kotohub-live.jpg"
+                    data-zoom-title="KotoHub 言事 — SQLite-WASM Local-First 온톨로지 워크스페이스 (Live)"
+                    data-zoom-alt="KotoHub 라이브 웹 앱 대시보드 화면"
+                    aria-label="KotoHub 라이브 웹 앱 화면 확대 보기"
+                  >
+                    <img src="assets/kotohub-live.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="KotoHub SQLite-WASM 온톨로지 워크스페이스 라이브 화면">
+                    <span class="shot-zoom-badge">
+                      <svg class="ico-stroke" aria-hidden="true"><use href="#icon-expand"></use></svg>
+                      <span>화면 확대</span>
+                    </span>
+                  </button>
+                  <figcaption class="shot-caption">GitHub Pages 정적 배포 실서비스<span class="print-hide">(클릭 확대)</span>. 고객 VoC(Signal) → 의사결정(Decision) → 할 일(Issue) → 목표 KPI(Outcome)의 근거 누락·미연결 위험을 SQLite-WASM으로 실시간 진단합니다.</figcaption>
+                </figure>
+
+                <svg class="arch-svg mt-sm" viewBox="0 0 720 190" role="img" aria-label="KotoHub SQLite-WASM Property Graph, Ontology GraphRAG 및 Local AI Bridge·MCP 아키텍처">
+                  <defs>
+                    <marker id="arr-kt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--svg-muted)"/>
+                    </marker>
+                    <marker id="arr-kt-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--svg-accent)"/>
+                    </marker>
+                  </defs>
+                  <!-- Browser Local-First -->
+                  <rect x="14" y="16" width="204" height="158" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
+                  <text x="24" y="36" font-size="10" font-weight="700" fill="var(--svg-accent)">BROWSER · LOCAL-FIRST</text>
+                  <text x="24" y="55" font-size="12" font-weight="700" fill="var(--svg-ink)">React · Tailwind UI</text>
+                  <text x="24" y="74" font-size="10.2" fill="var(--svg-muted)">홈 · 메모 · 할 일 · 연결 지도</text>
+                  <text x="24" y="90" font-size="10.2" fill="var(--svg-muted)">IndexedDB 바이너리 자동 저장</text>
+                  <text x="24" y="106" font-size="10.2" fill="var(--svg-muted)">Obsidian .md / .sqlite 호환</text>
+                  <text x="24" y="128" font-size="10.2" font-weight="700" fill="var(--svg-ok)">GitHub Pages 정적 배포 Live</text>
+                  <text x="24" y="146" font-size="10" fill="var(--svg-muted)">근거 누락·KPI 미연결 실시간 진단</text>
+
+                  <line x1="218" y1="95" x2="246" y2="95" stroke="var(--svg-accent)" stroke-width="1.5" marker-end="url(#arr-kt-acc)"/>
+
+                  <!-- Core SQLite WASM -->
+                  <rect x="250" y="16" width="222" height="158" rx="6" fill="var(--svg-accent-fill)" stroke="var(--svg-accent)"/>
+                  <text x="260" y="36" font-size="10" font-weight="700" fill="var(--svg-accent)">CORE · SQLITE 3.55 WASM</text>
+                  <text x="260" y="55" font-size="12" font-weight="700" fill="var(--svg-ink)">Property Graph Engine</text>
+                  <text x="260" y="74" font-size="10.2" fill="var(--svg-muted)">nodes · edges · append-only events</text>
+                  <text x="260" y="90" font-size="10.2" fill="var(--svg-muted)">WITH RECURSIVE CTE 영향도 분석</text>
+                  <text x="260" y="106" font-size="10.2" fill="var(--svg-muted)">FTS5(BM25) + Dense Vector RRF</text>
+                  <text x="260" y="128" font-size="10.2" font-weight="700" fill="var(--svg-ink)">Ontology GraphRAG (4.46ms P95)</text>
+                  <text x="260" y="146" font-size="10" fill="var(--svg-muted)">웹·MCP·Eval 동일 단일 코어</text>
+
+                  <!-- Right branch: AI Bridge + MCP -->
+                  <path d="M 472 64 L 500 52" fill="none" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-kt)"/>
+                  <path d="M 472 126 L 500 138" fill="none" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-kt)"/>
+
+                  <rect x="504" y="16" width="202" height="72" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
+                  <text x="514" y="35" font-size="10" font-weight="700" fill="var(--svg-accent)">LOCAL AI BRIDGE</text>
+                  <text x="514" y="53" font-size="11.5" font-weight="700" fill="var(--svg-ink)">Ollama · agy · codex · claude</text>
+                  <text x="514" y="71" font-size="10" fill="var(--svg-muted)">회의록 구조화 초안 (HITL 반영)</text>
+
+                  <rect x="504" y="102" width="202" height="72" rx="6" fill="var(--svg-ok-fill)" stroke="var(--svg-ok)"/>
+                  <text x="514" y="121" font-size="10" font-weight="700" fill="var(--svg-ok)">MCP STDIO SERVER</text>
+                  <text x="514" y="139" font-size="11.5" font-weight="700" fill="var(--svg-ink)">search · impact · diagnostics</text>
+                  <text x="514" y="157" font-size="10" fill="var(--svg-muted)">승인 강제 쓰기 · .sqlite 공유</text>
+                </svg>
+              </div>
+
+              <div class="acc-group">
+                <details class="acc" id="koto-eval">
+                  <summary>
+                    <span class="acc-head-left">
+                      <span class="acc-tag">GraphRAG · 18케이스 실측</span>
+                      <span>Flat Hybrid 64.4% → Ontology GraphRAG 100.0% Multi-Hop Recall (P95 4.46ms)</span>
+                    </span>
+                    <span class="acc-plus">+</span>
+                  </summary>
+                  <div class="acc-body">
+                    <p><code>po-pm</code> · <code>kr-jp-bd</code> · <code>eng-ax</code> 3개 도메인 18개 멀티홉 시나리오(SQLite 3.55.0 WASM 실측)에서 일반 키워드·벡터 검색과 온톨로지 그래프 확장 검색을 동일 데이터셋으로 비교했습니다.</p>
+                    <table class="tri-table">
+                      <tr><th>Flat BM25 / Hybrid</th><td>Multi-Hop Recall <strong>65.8% / 64.4%</strong>, Critical Hop <strong>52.8% / 50.0%</strong>, Full Chain Hit <strong>50.0% / 44.4%</strong> (평균 223~233 토큰)</td></tr>
+                      <tr><th>Ontology GraphRAG</th><td>Multi-Hop Recall <strong>100.0%</strong>, Critical Hop <strong>100.0%</strong>, Full Chain Hit <strong>100.0%</strong>, P95 지연 <strong>4.46 ms</strong> (평균 495 토큰)</td></tr>
+                    </table>
+                    <div class="test-link-row">
+                      <a class="test-link" href="https://github.com/Felix0708/kotohub/blob/main/benchmarks/latest_report.md" target="_blank" rel="noopener noreferrer">benchmarks/latest_report.md ↗</a>
+                      <a class="test-link" href="https://github.com/Felix0708/kotohub/blob/main/tests/eval_mcp.test.ts" target="_blank" rel="noopener noreferrer">eval_mcp.test.ts ↗</a>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="acc" id="koto-arch">
+                  <summary>
+                    <span class="acc-head-left">
+                      <span class="acc-tag">단일 코어 · MCP</span>
+                      <span>별도 Graph DB 없는 SQLite-WASM 단일 코어 &amp; 승인 강제 MCP Stdio</span>
+                    </span>
+                    <span class="acc-plus">+</span>
+                  </summary>
+                  <div class="acc-body">
+                    <p>Neo4j 같은 별도 그래프 서버 대신 순수 TypeScript + <code>@sqlite.org/sqlite-wasm</code> 단일 코어(<code>src/core/db.ts</code>)로 브라우저 앱·로컬 AI 브리지·Stdio MCP 서버·Eval 하네스가 같은 스키마와 <code>.sqlite</code> 파일을 공유하도록 설계했습니다. MCP 쓰기 도구는 승인 플래그 없이는 반영을 차단하고 모든 변경을 Append-Only <code>events</code> 감사 로그에 남깁니다.</p>
+                    <div class="test-link-row">
+                      <a class="test-link" href="https://github.com/Felix0708/kotohub/blob/main/src/core/db.ts" target="_blank" rel="noopener noreferrer">src/core/db.ts ↗</a>
+                      <a class="test-link" href="https://github.com/Felix0708/kotohub/blob/main/src/mcp/server.ts" target="_blank" rel="noopener noreferrer">src/mcp/server.ts ↗</a>
+                      <a class="test-link" href="https://github.com/Felix0708/kotohub/blob/main/tests/core.test.ts" target="_blank" rel="noopener noreferrer">tests/core.test.ts ↗</a>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. STOCK TRADING -->
           <article class="entry-row" id="proj-stock-trading">
             <div class="entry-left">
-              <div class="entry-period">02 · 2026.08 — 2026.12 · 소스·테스트 141개 파일</div>
+              <div class="entry-period">03 · 2026.08 — 2026.12 · 소스·테스트 141개 파일</div>
               <h3 class="entry-title">Stock Trading</h3>
               <div class="entry-subtitle">TypeScript 상태머신 · 리스크 게이트 · 다중 LLM 폴백</div>
               <p class="entry-summary">
@@ -902,10 +1052,10 @@
             </div>
           </article>
 
-          <!-- 03. STOCK BRIEFING -->
+          <!-- 04. STOCK BRIEFING -->
           <article class="entry-row" id="proj-stock-briefing">
             <div class="entry-left">
-              <div class="entry-period">03 · 2026.07 — 2026.12 · Live · 코드·테스트 124개 파일</div>
+              <div class="entry-period">04 · 2026.07 — 2026.12 · Live · 코드·테스트 124개 파일</div>
               <h3 class="entry-title">Stock Briefing</h3>
               <div class="entry-subtitle">한·미·일 공시 RAG · 모델 계층 분리 · 자동 운영</div>
               <p class="entry-summary">
@@ -1025,10 +1175,10 @@
             </div>
           </article>
 
-          <!-- 04. RECORD-BRIEF -->
+          <!-- 05. RECORD-BRIEF -->
           <article class="entry-row" id="proj-record-brief">
             <div class="entry-left">
-              <div class="entry-period">04 · 2026.09 — 2026.12 · Python 1,976줄 · Swift 200줄</div>
+              <div class="entry-period">05 · 2026.09 — 2026.12 · Python 1,976줄 · Swift 200줄</div>
               <h3 class="entry-title">Record-Brief</h3>
               <div class="entry-subtitle">Apple Silicon 로컬 다국어 전사 · 음성 화자 분리 · 원문 격리 회의록</div>
               <p class="entry-summary">
@@ -1261,6 +1411,14 @@
               <div class="tl-track">
                 <span class="tl-tag-left" style="right:4.2%;">HITL · MCP Read/Write · PDF PII 마스킹 · Eval</span>
                 <a class="tl-bar solo" href="#proj-krjp-payroll" style="left:97.5%; width:2.5%;" title="KR/JP Payroll Guard (2026.12)" aria-label="KR/JP Payroll Guard"></a>
+              </div>
+            </div>
+            <!-- 2026.12(m=58.8) ~ 2026.12.26(m=60): left 97.5%, width 2.5% -->
+            <div class="tl-row" data-kind="solo">
+              <div class="tl-name">KotoHub (言事 Hub)<span>2026.12 · Live · SQLite-WASM · GraphRAG</span></div>
+              <div class="tl-track">
+                <span class="tl-tag-left" style="right:4.2%;">온톨로지 GraphRAG 100% · MCP · Pages Live</span>
+                <a class="tl-bar solo" href="#proj-kotohub" style="left:97.5%; width:2.5%;" title="KotoHub (2026.12)" aria-label="KotoHub"></a>
               </div>
             </div>
           </div>
