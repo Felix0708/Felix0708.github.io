@@ -745,11 +745,11 @@
           <!-- 02. KOTOHUB -->
           <article class="entry-row" id="proj-kotohub">
             <div class="entry-left">
-              <div class="entry-period">02 · 2026.12 · Live · TypeScript 6,602줄 · 15개 소스/테스트</div>
+              <div class="entry-period">02 · 2026.12 · Live · TypeScript 7,360줄 · 16개 소스/테스트</div>
               <h3 class="entry-title">KotoHub <span style="font-size:15px;font-weight:500;color:var(--ink-muted);">言事 Hub</span></h3>
-              <div class="entry-subtitle">SQLite 3.55 WASM 온톨로지 · GraphRAG 18케이스 Eval · MCP · Local AI Bridge</div>
+              <div class="entry-subtitle">SQLite 3.55 WASM 온톨로지 · GraphRAG 18케이스 Eval · MCP · 디스크 SQLite 동기화</div>
               <p class="entry-summary">
-                문서(言·Obsidian)와 실행(事·Linear)을 하나의 Property Graph로 연결하는 Local-First 의사결정 워크스페이스입니다. 별도 백엔드 없이 브라우저 내 SQLite 3.55 WASM(<code>WITH RECURSIVE</code> CTE + FTS5)으로 영향도 분석·계보 추적을 수행하고, 로컬 AI 브리지(<code>Ollama · agy · codex · claude</code>) 및 MCP Stdio 서버와 동일한 <code>.sqlite</code> DB를 공유합니다.
+                문서(言·Obsidian)와 실행(事·Linear)을 하나의 Property Graph로 연결하는 Local-First 의사결정 워크스페이스입니다. 브라우저 SQLite 3.55 WASM(<code>WITH RECURSIVE</code> CTE + FTS5)으로 영향도 분석·계보 추적, Kanban DnD, Markdown 미리보기, <code>[[</code> 위키링크 자동완성을 제공하고, 로컬 디스크 <code>kotohub.sqlite</code> 실시간 동기화로 MCP Stdio 서버·로컬 AI 브리지(<code>Ollama · agy · codex · claude</code>)와 단일 DB를 공유합니다.
               </p>
               <ul class="entry-meta-list">
                 <li><strong>검증:</strong> <code>vitest</code> 8 passed (SQLite-WASM 코어 · Stdio MCP E2E · 승인 강제 쓰기) · 18케이스 멀티홉 GraphRAG 정량 벤치마크 · GitHub Actions CI + Pages 자동 배포</li>
@@ -770,8 +770,8 @@
               <div class="chips">
                 <button class="chip" type="button" aria-expanded="false" data-note="별도 그래프 DB 없이 공식 @sqlite.org/sqlite-wasm 3.55 단일 코어 위에 nodes·edges·append-only events 테이블과 WITH RECURSIVE CTE 영향도 분석·순환 의존성 감지를 구현했습니다.">SQLite 3.55 WASM · CTE</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="SQLite FTS5(BM25) + Dense Vector RRF 하이브리드 검색에 온톨로지 Recursive CTE 그래프 확장을 결합해 18개 멀티홉 시나리오에서 100% Recall을 달성했습니다.">Ontology GraphRAG · FTS5</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="웹에서 백업한 .sqlite 파일을 그대로 연결하는 Stdio MCP 서버(검색·영향도·진단·HITL 승인 쓰기)와 로컬 AI 브리지(Ollama/agy/codex/claude)를 제공합니다.">MCP Stdio · Local AI Bridge</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="IndexedDB 자동 저장, .sqlite 백업/복원, Obsidian [[relation:ID]] .md 내보내기/가져오기, 라이트/다크 모드를 GitHub Pages 정적 앱으로 배포했습니다.">React · TypeScript · IndexedDB</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="로컬 디스크(~/KotoHub/kotohub.sqlite) 실시간 자동 저장으로 Stdio MCP 서버(검색·영향도·진단·HITL 승인 쓰기) 및 로컬 AI 브리지(Ollama/agy/codex/claude)와 단일 DB를 공유합니다.">MCP Stdio · Local AI Bridge</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="Kanban 드래그&드롭, Markdown 미리보기, [[ 위키링크 자동완성, 태그 필터, IndexedDB 자동 저장, .sqlite/.md 백업·복원을 GitHub Pages 정적 앱으로 배포했습니다.">React · TypeScript · IndexedDB</button>
               </div>
               <div class="chip-note" role="region" aria-live="polite"></div>
             </div>
@@ -813,8 +813,8 @@
                   <rect x="14" y="16" width="204" height="158" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
                   <text x="24" y="36" font-size="10" font-weight="700" fill="var(--svg-accent)">BROWSER · LOCAL-FIRST</text>
                   <text x="24" y="55" font-size="12" font-weight="700" fill="var(--svg-ink)">React · Tailwind UI</text>
-                  <text x="24" y="74" font-size="10.2" fill="var(--svg-muted)">홈 · 메모 · 할 일 · 연결 지도</text>
-                  <text x="24" y="90" font-size="10.2" fill="var(--svg-muted)">IndexedDB 바이너리 자동 저장</text>
+                  <text x="24" y="74" font-size="10.2" fill="var(--svg-muted)">Kanban DnD · MD 미리보기 · [[자동완성</text>
+                  <text x="24" y="90" font-size="10.2" fill="var(--svg-muted)">디스크 SQLite 동기화 · IndexedDB</text>
                   <text x="24" y="106" font-size="10.2" fill="var(--svg-muted)">Obsidian .md / .sqlite 호환</text>
                   <text x="24" y="128" font-size="10.2" font-weight="700" fill="var(--svg-ok)">GitHub Pages 정적 배포 Live</text>
                   <text x="24" y="146" font-size="10" fill="var(--svg-muted)">근거 누락·KPI 미연결 실시간 진단</text>
@@ -878,7 +878,7 @@
                     <span class="acc-plus">+</span>
                   </summary>
                   <div class="acc-body">
-                    <p>Neo4j 같은 별도 그래프 서버 대신 순수 TypeScript + <code>@sqlite.org/sqlite-wasm</code> 단일 코어(<code>src/core/db.ts</code>)로 브라우저 앱·로컬 AI 브리지·Stdio MCP 서버·Eval 하네스가 같은 스키마와 <code>.sqlite</code> 파일을 공유하도록 설계했습니다. MCP 쓰기 도구는 승인 플래그 없이는 반영을 차단하고 모든 변경을 Append-Only <code>events</code> 감사 로그에 남깁니다.</p>
+                    <p>Neo4j 같은 별도 그래프 서버 대신 순수 TypeScript + <code>@sqlite.org/sqlite-wasm</code> 단일 코어(<code>src/core/db.ts</code>)로 브라우저 앱·로컬 AI 브리지·Stdio MCP 서버·Eval 하네스가 같은 스키마와 로컬 디스크 <code>~/KotoHub/kotohub.sqlite</code> 파일을 실시간 공유하도록 설계했습니다. MCP 쓰기 도구는 승인 플래그 없이는 반영을 차단하고 모든 변경을 Append-Only <code>events</code> 감사 로그에 남깁니다.</p>
                     <div class="test-link-row">
                       <a class="test-link" href="https://github.com/Felix0708/kotohub/blob/main/src/core/db.ts" target="_blank" rel="noopener noreferrer">src/core/db.ts ↗</a>
                       <a class="test-link" href="https://github.com/Felix0708/kotohub/blob/main/src/mcp/server.ts" target="_blank" rel="noopener noreferrer">src/mcp/server.ts ↗</a>
