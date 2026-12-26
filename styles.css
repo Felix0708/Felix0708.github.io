@@ -597,6 +597,17 @@ code {
   margin-bottom: 14px;
 }
 .dark-band .entry-subtitle { color: var(--dark-muted); }
+.entry-org,
+.entry-role {
+  display: block;
+}
+.entry-role {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.dark-band .entry-role { color: var(--dark-ink); }
 
 .entry-summary {
   font-size: 14px;
@@ -1397,6 +1408,7 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
     color: #475569 !important;
   }
   .dark-band .entry-summary,
+  .dark-band .entry-role,
   .dark-band .acc-body,
   .dark-band .entry-meta-list strong,
   .dark-band details.acc > summary,
