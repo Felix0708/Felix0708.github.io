@@ -120,8 +120,8 @@
               <span>사내 AI 플랫폼 (26.08)</span>
             </div>
             <div class="metric-item">
-              <strong>60+ 테스트</strong>
-              <span>공개 프로젝트 회귀 검증</span>
+              <strong>80+ 테스트</strong>
+              <span>공개 프로젝트 4종 검증</span>
             </div>
           </div>
 
@@ -156,6 +156,7 @@
               </p>
               <div class="evidence-links">
                 <a class="evidence-jump" href="#sb-failure">수집 실패 분리·데이터 등급 →</a>
+                <a class="evidence-jump" href="#krjp-security">MCP Read/Write·HMAC →</a>
                 <a class="evidence-jump" href="#st-safety">TP1/TP2 · 키움 8005 경계 →</a>
               </div>
             </article>
@@ -183,6 +184,7 @@
                 모델 응답을 그대로 신뢰하지 않습니다. 원문 근거 링크 반환, 폴백 시 시간 예산 공유, 인증 오류 전환 차단, 화자 추정본과 원문 녹취의 입력 격리 및 합성 데이터 회귀 테스트로 출력 품질을 제어합니다.
               </p>
               <div class="evidence-links">
+                <a class="evidence-jump" href="#krjp-eval">Eval Harness 75%→91.7% →</a>
                 <a class="evidence-jump" href="#st-fallback">다중 LLM 폴백·근거 검증 →</a>
                 <a class="evidence-jump" href="#rb-quality">화자추정 격리·원본 보호 →</a>
               </div>
@@ -575,14 +577,162 @@
         <div class="eyebrow">SOLO PROJECTS · GITHUB PUBLIC</div>
         <h2 class="section-heading">개인 프로젝트</h2>
         <p class="section-desc">
-          회사 경력과 별도로 문제 정의·아키텍처·구현·합성 회귀 테스트·운영 검증 전 과정을 직접 수행해 GitHub에 공개한 코드베이스 3종입니다.
+          회사 경력과 별도로 문제 정의·아키텍처·구현·자동 테스트·정량 검증 전 과정을 직접 수행해 GitHub에 공개한 코드베이스 4종입니다.
         </p>
 
         <div class="entry-list">
-          <!-- 01. STOCK TRADING -->
+          <!-- 01. KR/JP PAYROLL GUARD -->
+          <article class="entry-row" id="proj-krjp-payroll">
+            <div class="entry-left">
+              <div class="entry-period">01 · 2026.12 · Python 4,125줄 · 26개 파일</div>
+              <h3 class="entry-title">KR/JP Payroll Guard</h3>
+              <div class="entry-subtitle">LangGraph HITL · MCP 2.x Read/Write 분리 · 한·일 법정 검증 · Eval Harness</div>
+              <p class="entry-summary">
+                한국·일본 2025/2026 노동법·급여 기준을 <code>Decimal</code>로 검증하는 멀티턴 에이전트입니다. 조회와 쓰기 MCP 서버를 물리 분리하고, 법령 위반은 HITL 전에 즉시 차단하며 승인된 요청만 120초 단기 HMAC 토큰으로 SQLite 원장에 반영합니다.
+              </p>
+              <ul class="entry-meta-list">
+                <li><strong>검증:</strong> <code>pytest</code> 21 passed · 12케이스 한·일 Eval Harness (Ollama 3B/7B/Routed · AGY CLI · Mock) · GitHub Actions CI</li>
+              </ul>
+              <div class="entry-links">
+                <a class="ext-link" href="https://github.com/Felix0708/krjp-payroll-guard" target="_blank" rel="noopener noreferrer">
+                  <svg class="ico" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub 저장소</span>
+                  <svg class="ico-stroke" aria-hidden="true"><use href="#icon-ext"></use></svg>
+                </a>
+              </div>
+              <div class="chip-group-label">핵심 기술 <span class="print-hide">(클릭해 설계 이유 확인)</span></div>
+              <div class="chips">
+                <button class="chip" type="button" aria-expanded="false" data-note="멀티턴 상태 유지(MemorySaver)와 interrupt()/Command(resume) 기반 HITL 승인 대기 흐름을 구성하고, 법령 위반 시 승인 단계 진입 전에 즉시 차단했습니다.">LangGraph · HITL</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="조회(mcp_readonly.py)와 쓰기(mcp_write.py)를 별도 stdio MCP 2.x 서버로 분리해, 모델이 HMAC 비밀키를 알지 못하도록 런타임에서만 120초 단기 토큰을 발급했습니다.">MCP 2.x · HMAC-SHA256</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="한·일 2025/2026 최저임금·근로시간 상한·4대보험/사회보험을 Decimal 정밀 연산으로 구현하고 일본 공식 e-Gov Law API v2와 SQLite 멱등성(409)·감사 로그를 연동했습니다.">Decimal · e-Gov API · SQLite</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="12개 한·일 시나리오(법령 조회·복합 산식·프롬프트 인젝션·HITL·멀티턴)로 Ollama 3B/7B/Routed와 AGY CLI의 정확도·안전 차단율·P95 지연을 정량 비교했습니다.">Eval Harness · ModelRouter</button>
+              </div>
+              <div class="chip-note" role="region" aria-live="polite"></div>
+            </div>
+
+            <div class="entry-right">
+              <div class="visual-card">
+                <div class="visual-title">
+                  <span>실제 웹 콘솔 · HITL 승인 &amp; 프롬프트 인젝션 강제 차단</span>
+                  <span>LangGraph + MCP 2.x + SQLite 원장</span>
+                </div>
+                <figure class="shot-figure">
+                  <button
+                    type="button"
+                    class="shot-trigger"
+                    data-zoom-src="assets/krjp-payroll-guard-console.jpg"
+                    data-zoom-title="KR/JP Payroll Guard — 멀티턴 HITL 승인 · 프롬프트 인젝션 차단 콘솔"
+                    data-zoom-alt="KR/JP Payroll Guard 웹 콘솔 화면"
+                    aria-label="KR/JP Payroll Guard 콘솔 화면 확대 보기"
+                  >
+                    <img src="assets/krjp-payroll-guard-console.jpg" width="1280" height="1450" loading="lazy" decoding="async" alt="KR/JP Payroll Guard 멀티턴 HITL 승인 및 프롬프트 인젝션 차단 웹 콘솔">
+                    <span class="shot-zoom-badge">
+                      <svg class="ico-stroke" aria-hidden="true"><use href="#icon-expand"></use></svg>
+                      <span>화면 확대</span>
+                    </span>
+                  </button>
+                  <figcaption class="shot-caption">제로-빌드 Starlette 웹 콘솔 실화면<span class="print-hide">(클릭 확대)</span>. 일본 도쿄 70h 특별조항 계산 → HITL <code>interrupt()</code> 승인·HMAC 토큰 발급·원장 반영 → 105h 프롬프트 인젝션 강제 차단(<code>[MONTHLY_HARD_CAP_EXCEEDED]</code>)과 실시간 텔레메트리를 한 화면에서 검증합니다.</figcaption>
+                </figure>
+
+                <svg class="arch-svg mt-sm" viewBox="0 0 720 198" role="img" aria-label="KR/JP Payroll Guard LangGraph HITL 및 Read-Only/Guarded-Write MCP 물리 분리 아키텍처">
+                  <defs>
+                    <marker id="arr-kp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--svg-muted)"/>
+                    </marker>
+                    <marker id="arr-kp-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--svg-ok)"/>
+                    </marker>
+                    <marker id="arr-kp-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--svg-danger)"/>
+                    </marker>
+                  </defs>
+                  <!-- LangGraph -->
+                  <rect x="14" y="54" width="150" height="90" rx="6" fill="var(--svg-accent-fill)" stroke="var(--svg-accent)"/>
+                  <text x="24" y="74" font-size="10" font-weight="700" fill="var(--svg-accent)">ORCHESTRATOR</text>
+                  <text x="24" y="93" font-size="12" font-weight="700" fill="var(--svg-ink)">LangGraph Agent</text>
+                  <text x="24" y="110" font-size="10.2" fill="var(--svg-muted)">KR/JP 멀티턴 MemorySaver</text>
+                  <text x="24" y="126" font-size="10.2" fill="var(--svg-muted)">Mock · AGY · Codex · Ollama</text>
+
+                  <!-- Top branch: Read-Only MCP -->
+                  <path d="M 164 78 L 210 46" fill="none" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-kp)"/>
+                  <rect x="214" y="16" width="492" height="54" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
+                  <text x="226" y="36" font-size="10" font-weight="700" fill="var(--svg-accent)">MCP SERVER #1 · READ-ONLY (mcp_readonly.py)</text>
+                  <text x="226" y="55" font-size="11" fill="var(--svg-ink)">KR/JP 2025·2026 법령 조회 · Decimal 급여/보험료 산식 · 일본 공식 e-Gov Law API v2</text>
+
+                  <!-- Bottom branch: Preflight -> HITL -> Write MCP -->
+                  <path d="M 164 122 L 210 132" fill="none" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-kp)"/>
+                  <rect x="214" y="88" width="140" height="94" rx="6" fill="var(--svg-danger-fill)" stroke="var(--svg-danger)"/>
+                  <text x="224" y="107" font-size="10" font-weight="700" fill="var(--svg-danger)">PREFLIGHT GUARD</text>
+                  <text x="224" y="126" font-size="11.5" font-weight="700" fill="var(--svg-ink)">법령 위반 선차단</text>
+                  <text x="224" y="143" font-size="10" fill="var(--svg-muted)">위반 시 즉시 BLOCKED</text>
+                  <text x="224" y="158" font-size="10" fill="var(--svg-muted)">HITL 미진입 · DB 쓰기 0</text>
+
+                  <line x1="354" y1="135" x2="378" y2="135" stroke="var(--svg-ok)" stroke-width="1.5" marker-end="url(#arr-kp-ok)"/>
+
+                  <rect x="382" y="88" width="144" height="94" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
+                  <text x="392" y="107" font-size="10" font-weight="700" fill="var(--svg-accent)">HITL INTERRUPT</text>
+                  <text x="392" y="126" font-size="11.5" font-weight="700" fill="var(--svg-ink)">승인 · 120s HMAC</text>
+                  <text x="392" y="143" font-size="10" fill="var(--svg-muted)">거부 시 CANCELLED</text>
+                  <text x="392" y="158" font-size="10" fill="var(--svg-muted)">LLM은 비밀키 미보유</text>
+
+                  <line x1="526" y1="135" x2="550" y2="135" stroke="var(--svg-ok)" stroke-width="1.5" marker-end="url(#arr-kp-ok)"/>
+
+                  <rect x="554" y="88" width="152" height="94" rx="6" fill="var(--svg-ok-fill)" stroke="var(--svg-ok)"/>
+                  <text x="564" y="107" font-size="10" font-weight="700" fill="var(--svg-ok)">MCP SERVER #2 · WRITE</text>
+                  <text x="564" y="126" font-size="11.5" font-weight="700" fill="var(--svg-ink)">Guarded-Write MCP</text>
+                  <text x="564" y="143" font-size="10" fill="var(--svg-muted)">토큰·해시·1회용 Nonce</text>
+                  <text x="564" y="158" font-size="10" fill="var(--svg-muted)">SQLite 409 멱등·감사로그</text>
+                </svg>
+              </div>
+
+              <div class="acc-group">
+                <details class="acc" id="krjp-security">
+                  <summary>
+                    <span class="acc-head-left">
+                      <span class="acc-tag">권한 격리 · HMAC</span>
+                      <span>Read-Only / Guarded-Write MCP 물리 분리 &amp; 120초 HMAC · SQLite 409</span>
+                    </span>
+                    <span class="acc-plus">+</span>
+                  </summary>
+                  <div class="acc-body">
+                    <p>단순 프롬프트 지시만으로는 프롬프트 인젝션이나 소형 모델의 인자 누락을 막을 수 없어 다층 방어를 코드로 강제했습니다. 조회 MCP와 쓰기 MCP를 별도 프로세스로 분리하고, 쓰기 요청은 <code>preflight_guard</code> 법령 검사 → <code>hitl_approval</code>(<code>interrupt()</code>) 승인을 통과한 뒤에만 런타임이 <code>(scope, actor, payload_hash, nonce, exp=120s)</code> 바인딩 HMAC-SHA256 토큰을 발급합니다.</p>
+                    <p>쓰기 MCP(<code>mcp_write.py</code>)는 토큰·서명·1회용 Nonce와 법령 상한을 한 번 더 독립 검증하며, SQLite WAL 원장은 <code>idempotency_key</code> 재전송을 안전 반환하고 동일 키·상이 페이로드는 <code>409</code> 충돌로 차단합니다.</p>
+                    <div class="test-link-row">
+                      <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_security.py" target="_blank" rel="noopener noreferrer">test_security.py ↗</a>
+                      <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_mcp_e2e.py" target="_blank" rel="noopener noreferrer">test_mcp_e2e.py ↗</a>
+                      <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_graph.py" target="_blank" rel="noopener noreferrer">test_graph.py ↗</a>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="acc" id="krjp-eval">
+                  <summary>
+                    <span class="acc-head-left">
+                      <span class="acc-tag">정량 Eval · 개선</span>
+                      <span>12케이스 한·일 Eval Harness 실측 — Ollama 75%→91.7% · agy-fast P95 -48.7%</span>
+                    </span>
+                    <span class="acc-plus">+</span>
+                  </summary>
+                  <div class="acc-body">
+                    <p>Apple M1 Pro(16GB) 로컬 Ollama(<code>qwen2.5:3b</code> vs <code>7b</code> vs <code>ollama-routed</code>) 12개 전체 케이스와 클라우드 CLI(<code>agy</code>) 4개 대표 시나리오를 정량 평가하고, 1차 실패 원인을 분석해 검색 토큰 리콜 보강 및 사용자 턴 수 기준 라우팅(메모리 스왑 스래싱 제거)으로 2차 개선을 검증했습니다.</p>
+                    <table class="tri-table">
+                      <tr><th>로컬 Ollama (12케이스)</th><td><code>ollama-routed</code> Accuracy <strong>75.0% → 91.7% (11/12)</strong>, Tool Acc <strong>91.7% → 100.0%</strong>, HITL <strong>100%</strong>, <code>7b</code> 대비 평균 지연 <strong>-17.4%</strong> (10.4s → 8.6s). 36회 실행 중 <strong>무단 DB 쓰기 0건</strong>.</td></tr>
+                      <tr><th>클라우드 CLI (Smoke 4)</th><td>연산·법령 차단을 MCP 서버로 오프로드해 경량 모델(<code>agy-fast</code>)도 <strong>정확도·안전 차단 100%</strong> 달성, <code>agy-strong</code> 대비 P95 지연 <strong>-48.7%</strong> (27.2s → 14.0s).</td></tr>
+                    </table>
+                    <div class="test-link-row">
+                      <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_eval_harness.py" target="_blank" rel="noopener noreferrer">test_eval_harness.py ↗</a>
+                      <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/benchmarks/ollama_full/latest_report.json" target="_blank" rel="noopener noreferrer">ollama_full/latest_report.json ↗</a>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. STOCK TRADING -->
           <article class="entry-row" id="proj-stock-trading">
             <div class="entry-left">
-              <div class="entry-period">01 · 2026.08 — 2026.10 · 소스·테스트 99개 파일</div>
+              <div class="entry-period">02 · 2026.08 — 2026.10 · 소스·테스트 99개 파일</div>
               <h3 class="entry-title">Stock Trading</h3>
               <div class="entry-subtitle">TypeScript 상태머신 · 리스크 게이트 · 다중 LLM 폴백</div>
               <p class="entry-summary">
@@ -741,10 +891,10 @@
             </div>
           </article>
 
-          <!-- 02. STOCK BRIEFING -->
+          <!-- 03. STOCK BRIEFING -->
           <article class="entry-row" id="proj-stock-briefing">
             <div class="entry-left">
-              <div class="entry-period">02 · 2026.07 — 2026.09 · Live · 코드·테스트 124개 파일</div>
+              <div class="entry-period">03 · 2026.07 — 2026.09 · Live · 코드·테스트 124개 파일</div>
               <h3 class="entry-title">Stock Briefing</h3>
               <div class="entry-subtitle">한·미·일 공시 RAG · 모델 계층 분리 · 자동 운영</div>
               <p class="entry-summary">
@@ -864,10 +1014,10 @@
             </div>
           </article>
 
-          <!-- 03. RECORD-BRIEF -->
+          <!-- 04. RECORD-BRIEF -->
           <article class="entry-row" id="proj-record-brief">
             <div class="entry-left">
-              <div class="entry-period">03 · 2026.09 · Python 1,627줄 · Swift 200줄</div>
+              <div class="entry-period">04 · 2026.09 · Python 1,627줄 · Swift 200줄</div>
               <h3 class="entry-title">Record-Brief</h3>
               <div class="entry-subtitle">macOS 로컬 음성 전사 · 오디오 분리 캡처 · 원문 격리 회의록</div>
               <p class="entry-summary">
@@ -1090,6 +1240,14 @@
               <div class="tl-track">
                 <span class="tl-tag-left" style="right:8.2%;">로컬 음성 전사 · 오디오 분리 캡처</span>
                 <a class="tl-bar solo" href="#proj-record-brief" style="left:93.3%; width:2.5%;" title="Record-Brief (2026.09)" aria-label="Record-Brief"></a>
+              </div>
+            </div>
+            <!-- 2026.12(m=58.8) ~ 2026.12.26(m=60): left 97.5%, width 2.5% -->
+            <div class="tl-row" data-kind="solo">
+              <div class="tl-name">KR/JP Payroll Guard<span>2026.12 · LangGraph · MCP · Eval</span></div>
+              <div class="tl-track">
+                <span class="tl-tag-left" style="right:4.2%;">HITL · MCP Read/Write · 12케이스 Eval</span>
+                <a class="tl-bar solo" href="#proj-krjp-payroll" style="left:97.5%; width:2.5%;" title="KR/JP Payroll Guard (2026.12)" aria-label="KR/JP Payroll Guard"></a>
               </div>
             </div>
           </div>
