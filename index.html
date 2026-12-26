@@ -120,7 +120,7 @@
               <span>사내 AI 플랫폼 (26.08)</span>
             </div>
             <div class="metric-item">
-              <strong>80+ 테스트</strong>
+              <strong>100+ 테스트</strong>
               <span>공개 프로젝트 4종 검증</span>
             </div>
           </div>
@@ -181,12 +181,12 @@
                 <h2 class="principle-title">AI의 불확실성을 코드와 검증 루프로 통제합니다</h2>
               </div>
               <p class="principle-body">
-                모델 응답을 그대로 신뢰하지 않습니다. 원문 근거 링크 반환, 폴백 시 시간 예산 공유, 인증 오류 전환 차단, 화자 추정본과 원문 녹취의 입력 격리 및 합성 데이터 회귀 테스트로 출력 품질을 제어합니다.
+                모델 응답을 그대로 신뢰하지 않습니다. 원문 근거 링크 반환, 폴백 시 시간 예산 공유, 인증 오류 전환 차단, 전사 이상 검출·화자추정 입력 격리 및 합성 데이터 회귀 테스트로 출력 품질을 제어합니다.
               </p>
               <div class="evidence-links">
                 <a class="evidence-jump" href="#krjp-eval">Eval Harness 75%→91.7% →</a>
                 <a class="evidence-jump" href="#st-fallback">다중 LLM 폴백·근거 검증 →</a>
-                <a class="evidence-jump" href="#rb-quality">화자추정 격리·원본 보호 →</a>
+                <a class="evidence-jump" href="#rb-quality">전사 이상 검출·입력 격리 →</a>
               </div>
             </article>
 
@@ -593,14 +593,14 @@
           <!-- 01. KR/JP PAYROLL GUARD -->
           <article class="entry-row" id="proj-krjp-payroll">
             <div class="entry-left">
-              <div class="entry-period">01 · 2026.12 · Python 4,125줄 · 26개 파일</div>
+              <div class="entry-period">01 · 2026.12 · Python 4,901줄 · 28개 파일</div>
               <h3 class="entry-title">KR/JP Payroll Guard</h3>
-              <div class="entry-subtitle">LangGraph HITL · MCP 2.x Read/Write 분리 · 한·일 법정 검증 · Eval Harness</div>
+              <div class="entry-subtitle">LangGraph HITL · MCP 2.x Read/Write 분리 · PDF PII 마스킹 · Eval Harness</div>
               <p class="entry-summary">
-                한국·일본 2025/2026 노동법·급여 기준을 <code>Decimal</code>로 검증하는 멀티턴 에이전트입니다. 조회와 쓰기 MCP 서버를 물리 분리하고, 법령 위반은 HITL 전에 즉시 차단하며 승인된 요청만 120초 단기 HMAC 토큰으로 SQLite 원장에 반영합니다.
+                한국·일본 2025/2026 노동법·급여 기준을 <code>Decimal</code>로 검증하는 멀티턴 에이전트입니다. 조회와 쓰기 MCP 서버를 물리 분리하고, 계약서 PDF는 메모리에서만 파싱·한/일(<code>甲/乙</code> 포함) PII 마스킹하며, 법령 위반은 HITL 전에 즉시 차단하고 승인된 요청만 120초 단기 HMAC 토큰으로 SQLite 원장에 반영합니다.
               </p>
               <ul class="entry-meta-list">
-                <li><strong>검증:</strong> <code>pytest</code> 21 passed · 12케이스 한·일 Eval Harness (Ollama 3B/7B/Routed · AGY CLI · Mock) · GitHub Actions CI</li>
+                <li><strong>검증:</strong> <code>pytest</code> 25 passed · 12케이스 한·일 Eval Harness (Ollama 3B/7B/Routed · AGY CLI · Mock) · 한·일 병기 README · GitHub Actions CI</li>
               </ul>
               <div class="entry-links">
                 <a class="ext-link" href="https://github.com/Felix0708/krjp-payroll-guard" target="_blank" rel="noopener noreferrer">
@@ -614,6 +614,7 @@
                 <button class="chip" type="button" aria-expanded="false" data-note="멀티턴 상태 유지(MemorySaver)와 interrupt()/Command(resume) 기반 HITL 승인 대기 흐름을 구성하고, 법령 위반 시 승인 단계 진입 전에 즉시 차단했습니다.">LangGraph · HITL</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="조회(mcp_readonly.py)와 쓰기(mcp_write.py)를 별도 stdio MCP 2.x 서버로 분리해, 모델이 HMAC 비밀키를 알지 못하도록 런타임에서만 120초 단기 토큰을 발급했습니다.">MCP 2.x · HMAC-SHA256</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="한·일 2025/2026 최저임금·근로시간 상한·4대보험/사회보험을 Decimal 정밀 연산으로 구현하고 일본 공식 e-Gov Law API v2와 SQLite 멱등성(409)·감사 로그를 연동했습니다.">Decimal · e-Gov API · SQLite</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="한·일 근로계약서/오퍼레터 PDF를 디스크 미저장 메모리 전용(pypdf)으로 파싱하고 성명·연락처·주민번호·일본 甲/乙 당사자명을 자동 마스킹한 뒤 즉시 법정 검증과 수당 시뮬레이션에 연결했습니다.">PDF 메모리 파서 · PII 마스킹</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="12개 한·일 시나리오(법령 조회·복합 산식·프롬프트 인젝션·HITL·멀티턴)로 Ollama 3B/7B/Routed와 AGY CLI의 정확도·안전 차단율·P95 지연을 정량 비교했습니다.">Eval Harness · ModelRouter</button>
               </div>
               <div class="chip-note" role="region" aria-live="polite"></div>
@@ -634,13 +635,13 @@
                     data-zoom-alt="KR/JP Payroll Guard 웹 콘솔 화면"
                     aria-label="KR/JP Payroll Guard 콘솔 화면 확대 보기"
                   >
-                    <img src="assets/krjp-payroll-guard-console.jpg" width="1280" height="1450" loading="lazy" decoding="async" alt="KR/JP Payroll Guard 멀티턴 HITL 승인 및 프롬프트 인젝션 차단 웹 콘솔">
+                    <img src="assets/krjp-payroll-guard-console.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="KR/JP Payroll Guard 멀티턴 HITL 승인 및 프롬프트 인젝션 차단 웹 콘솔">
                     <span class="shot-zoom-badge">
                       <svg class="ico-stroke" aria-hidden="true"><use href="#icon-expand"></use></svg>
                       <span>화면 확대</span>
                     </span>
                   </button>
-                  <figcaption class="shot-caption">제로-빌드 Starlette 웹 콘솔 실화면<span class="print-hide">(클릭 확대)</span>. 일본 도쿄 70h 특별조항 계산 → HITL <code>interrupt()</code> 승인·HMAC 토큰 발급·원장 반영 → 105h 프롬프트 인젝션 강제 차단(<code>[MONTHLY_HARD_CAP_EXCEEDED]</code>)과 실시간 텔레메트리를 한 화면에서 검증합니다.</figcaption>
+                  <figcaption class="shot-caption">일반 사용자 모드 + 1클릭 개발자 인스펙터 Starlette 웹 UI 실화면<span class="print-hide">(클릭 확대)</span>. 계약서 PDF 드래그&amp;드롭(PII 자동 마스킹) 및 일본 도쿄 70h 특별조항 계산 → HITL <code>interrupt()</code> 승인·HMAC 토큰 발급·원장 반영 → 105h 프롬프트 인젝션 강제 차단(<code>[MONTHLY_HARD_CAP_EXCEEDED]</code>)을 한 화면에서 검증합니다.</figcaption>
                 </figure>
 
                 <svg class="arch-svg mt-sm" viewBox="0 0 720 198" role="img" aria-label="KR/JP Payroll Guard LangGraph HITL 및 Read-Only/Guarded-Write MCP 물리 분리 아키텍처">
@@ -710,6 +711,7 @@
                       <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_security.py" target="_blank" rel="noopener noreferrer">test_security.py ↗</a>
                       <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_mcp_e2e.py" target="_blank" rel="noopener noreferrer">test_mcp_e2e.py ↗</a>
                       <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_graph.py" target="_blank" rel="noopener noreferrer">test_graph.py ↗</a>
+                      <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_contract_parser.py" target="_blank" rel="noopener noreferrer">test_contract_parser.py ↗</a>
                     </div>
                   </div>
                 </details>
@@ -741,14 +743,14 @@
           <!-- 02. STOCK TRADING -->
           <article class="entry-row" id="proj-stock-trading">
             <div class="entry-left">
-              <div class="entry-period">02 · 2026.08 — 2026.10 · 소스·테스트 99개 파일</div>
+              <div class="entry-period">02 · 2026.08 — 2026.12 · 소스·테스트 141개 파일</div>
               <h3 class="entry-title">Stock Trading</h3>
               <div class="entry-subtitle">TypeScript 상태머신 · 리스크 게이트 · 다중 LLM 폴백</div>
               <p class="entry-summary">
-                TradingView 웹훅을 검증·정규화해 Discord에서 AI 분석을 검토하고, 사용자별 증권사 계좌 실행기로 연결하는 시스템입니다. AI 대화와 주문 실행을 구조적으로 완전히 분리했습니다.
+                TradingView 웹훅을 검증·정규화해 Discord에서 AI 분석을 검토하고, 사용자별 증권사 계좌 실행기(자동 진입 및 <code>manual-exits</code> 지정 보유 청산)로 연결하는 시스템입니다. AI 대화와 주문 실행을 구조적으로 완전히 분리했습니다.
               </p>
               <ul class="entry-meta-list">
-                <li><strong>테스트:</strong> 합성 데이터 회귀 테스트 41개 파일 · <code>--self-test</code> · <code>health:local</code></li>
+                <li><strong>테스트:</strong> 합성 데이터 회귀 테스트 58개 파일 · <code>--self-test</code> · <code>health:local</code></li>
               </ul>
               <div class="entry-links">
                 <a class="ext-link" href="https://github.com/Felix0708/stock-trading" target="_blank" rel="noopener noreferrer">
@@ -759,9 +761,9 @@
               </div>
               <div class="chip-group-label">핵심 기술 <span class="print-hide">(클릭해 설계 이유 확인)</span></div>
               <div class="chips">
-                <button class="chip" type="button" aria-expanded="false" data-note="웹훅 스키마, 상태 전이, 위험 통제, 증권사 실행기를 모듈화하고 typecheck+회귀 테스트를 단일 검증 흐름으로 묶었습니다.">TypeScript · Node.js 20</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="Gemini 3.8 Flash → Claude Opus 4.6 → Codex CLI(gpt-6-sol) 순차 폴백과 전체 시간 예산 공유를 구현했습니다.">Multi-LLM Fallback</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="포지션 생명주기 상태를 영속 저장해 TP1·TP2 중복 체결을 차단하고 실계좌는 기본 잠금으로 유지했습니다.">State Machine · Risk Gate</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="웹훅 스키마, 상태 전이, 위험 통제, 증권사 실행기, 2027 KRX 휴장 캘린더를 모듈화하고 typecheck+회귀 테스트 58개 파일로 검증했습니다.">TypeScript · Node.js 20</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="Gemini Carbon → Claude Opus 5.5 → Codex CLI(medium, --ephemeral) 순차 폴백과 전체 시간 예산 공유를 구현했습니다.">Multi-LLM Fallback</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="포지션 생명주기 상태를 영속 저장해 TP1·TP2 중복 체결을 차단하고, manual-exits 모드 및 실계좌 기본 잠금을 유지했습니다.">State Machine · Risk Gate</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="키움·한국투자증권 계좌별 실행기를 공통 신호 서버에서 분리해 비밀키·장애·승인 범위를 격리했습니다.">Kiwoom · KIS · Discord</button>
               </div>
               <div class="chip-note" role="region" aria-live="polite"></div>
@@ -798,13 +800,13 @@
                   <text x="210" y="35" font-size="10.5" font-weight="700" fill="var(--svg-accent)">AI 분석 · 브리핑 영역 (읽기 전용 · 주문 자격증명 미전달)</text>
 
                   <rect x="210" y="46" width="128" height="52" rx="5" fill="var(--svg-bg)" stroke="var(--svg-stroke)"/>
-                  <text x="220" y="65" font-size="11.5" font-weight="700" fill="var(--svg-ink)">1. Gemini 3.8</text>
+                  <text x="220" y="65" font-size="11.5" font-weight="700" fill="var(--svg-ink)">1. Gemini Carbon</text>
                   <text x="220" y="83" font-size="10" fill="var(--svg-muted)">기본 응답 · 승인 도메인</text>
 
                   <line x1="338" y1="72" x2="358" y2="72" stroke="var(--svg-accent)" stroke-width="1.4" marker-end="url(#arr-st-acc)"/>
 
                   <rect x="362" y="46" width="132" height="52" rx="5" fill="var(--svg-bg)" stroke="var(--svg-stroke)"/>
-                  <text x="372" y="65" font-size="11.5" font-weight="700" fill="var(--svg-ink)">2. Claude Opus</text>
+                  <text x="372" y="65" font-size="11.5" font-weight="700" fill="var(--svg-ink)">2. Claude Opus 5.5</text>
                   <text x="372" y="83" font-size="10" fill="var(--svg-muted)">한도·5xx·타임아웃 시</text>
 
                   <line x1="494" y1="72" x2="514" y2="72" stroke="var(--svg-accent)" stroke-width="1.4" marker-end="url(#arr-st-acc)"/>
@@ -903,14 +905,14 @@
           <!-- 03. STOCK BRIEFING -->
           <article class="entry-row" id="proj-stock-briefing">
             <div class="entry-left">
-              <div class="entry-period">03 · 2026.07 — 2026.09 · Live · 코드·테스트 124개 파일</div>
+              <div class="entry-period">03 · 2026.07 — 2026.12 · Live · 코드·테스트 124개 파일</div>
               <h3 class="entry-title">Stock Briefing</h3>
               <div class="entry-subtitle">한·미·일 공시 RAG · 모델 계층 분리 · 자동 운영</div>
               <p class="entry-summary">
                 한국(DART)·미국(SEC EDGAR)·일본(EDINET) 기업 공시를 매일 수집·요약하고, 웹에서 질문하면 pgvector 검색과 원문 근거 링크를 함께 반환하는 풀스택 AI 서비스입니다.
               </p>
               <ul class="entry-meta-list">
-                <li><strong>운영·검증:</strong> GitHub Actions + Vercel 무료 티어(월 유지비 0원) · 테스트 24개 파일</li>
+                <li><strong>운영·검증:</strong> GitHub Actions + Vercel 무료 티어(월 유지비 0원) · Next.js 16.5.3 · 테스트 24개 파일</li>
               </ul>
               <div class="entry-links">
                 <a class="ext-link live" href="https://web-mu-inky-93.vercel.app" target="_blank" rel="noopener noreferrer">
@@ -926,8 +928,8 @@
               </div>
               <div class="chip-group-label">핵심 기술 <span class="print-hide">(클릭해 설계 이유 확인)</span></div>
               <div class="chips">
-                <button class="chip" type="button" aria-expanded="false" data-note="배치 요약(gemini-2.5-flash), 웹 Q&A(gemini-2.5-flash-lite), 임베딩(gemini-embedding-001)을 역할별로 분리하고 호출 한도 장애 시 fail-closed로 차단했습니다.">Gemini · 모델 분리</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="한·미·일 상이 공시 스키마를 공통 형식으로 흡수해 요약·임베딩·알림 파이프라인을 재사용했습니다.">Python · pgvector</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="배치 요약(gemini-2.5-flash), 웹 Q&A(gemini-2.5-flash-lite), 임베딩(gemini-embedding-001)을 역할별로 분리하고 일일 할당량 429 즉시 중단(fail-fast)·타임아웃 연쇄 방지를 적용했습니다.">Gemini · 모델 분리</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="한·미·일 상이 공시 스키마를 공통 형식으로 흡수하고 DART·SEC EDGAR·EDINET 3개국 출처 RAG 검색으로 파이프라인을 재사용했습니다.">Python · pgvector</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="웹 Q&A, httpOnly 인증, RLS 보유 종목 CRUD, 온디맨드 수집 트리거, SHA-256 연동 토큰 API를 구현했습니다.">Next.js · TypeScript · RLS</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="평일 07:30 KST 배치·온디맨드 수집과 PR/push마다 구문·테스트·lint·typecheck·build·audit·Secret 검사를 자동 실행했습니다.">GitHub Actions · Vercel</button>
               </div>
@@ -1026,11 +1028,11 @@
           <!-- 04. RECORD-BRIEF -->
           <article class="entry-row" id="proj-record-brief">
             <div class="entry-left">
-              <div class="entry-period">04 · 2026.09 · Python 1,627줄 · Swift 200줄</div>
+              <div class="entry-period">04 · 2026.09 — 2026.12 · Python 1,976줄 · Swift 200줄</div>
               <h3 class="entry-title">Record-Brief</h3>
-              <div class="entry-subtitle">macOS 로컬 음성 전사 · 오디오 분리 캡처 · 원문 격리 회의록</div>
+              <div class="entry-subtitle">Apple Silicon 로컬 다국어 전사 · 음성 화자 분리 · 원문 격리 회의록</div>
               <p class="entry-summary">
-                macOS 메뉴바에서 대면·온라인 회의 오디오를 녹음해 로컬 <code>faster-whisper</code>로 전사하고, 로그인된 로컬 AI CLI로 화자 추정과 회의록을 생성하는 앱입니다.
+                macOS 메뉴바에서 대면·온라인 회의 오디오를 녹음해 Apple Silicon 로컬 <code>Cohere Transcribe 2</code>(Whisper 폴백)와 <code>Sortformer</code>로 한·일·영 7개 언어 조합 전사 및 음성 기반 화자 분리를 수행하고, 선택한 로컬 AI CLI(<code>AGY</code>·<code>Codex</code>·<code>Claude</code>)로 회의록을 생성하는 앱입니다.
               </p>
               <div class="entry-links">
                 <a class="ext-link" href="https://github.com/Felix0708/Record-Brief" target="_blank" rel="noopener noreferrer">
@@ -1041,10 +1043,10 @@
               </div>
               <div class="chip-group-label">핵심 기술 <span class="print-hide">(클릭해 설계 이유 확인)</span></div>
               <div class="chips">
-                <button class="chip" type="button" aria-expanded="false" data-note="로컬 faster-whisper로 타임스탬프가 포함된 한국어 녹취록을 생성해 음성 원본은 로컬에 유지합니다.">faster-whisper</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="Apple Silicon MLX 기반 Cohere Transcribe 2(일반/Nano)·Whisper 폴백과 Sortformer로 한·일·영 7개 언어 조합 전사 및 최대 4화자 음성 기반 화자 분리를 로컬에서 수행합니다.">Cohere Transcribe 2 · Sortformer</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="온라인 회의에서 마이크와 시스템 오디오를 분리 캡처하고 권한 미획득 시 마이크 단독 녹음으로 대체하지 않고 차단합니다.">Swift · ScreenCaptureKit</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="화자 추정과 회의록 생성에 로컬 로그인된 codex·agy CLI를 연동하고, Codex 사용량 제한 시 AGY 자동 전환과 외부 전달 범위를 명시했습니다.">Codex · AGY CLI</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="녹음·처리 중 메뉴 종료 차단, 저장 실패 재시도, 합성 데이터 테스트(test_recording.py·test_capture.swift)를 구성했습니다.">Python 3.12 · rumps</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="회의록 생성에 로컬 로그인된 AGY·Codex·Claude Code CLI를 선택 연동하며, 타 제공자로 몰래 자동 전환하지 않고 외부 전송을 끄는 완전 로컬 모드도 제공합니다.">AGY · Codex · Claude CLI</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="녹음·처리 중 메뉴 종료 차단, 저장 실패 재시도, 누락 파일 복구, 합성 데이터 테스트(test_recording.py·test_capture.swift)를 구성했습니다.">Python 3.12 · MLX · rumps</button>
               </div>
               <div class="chip-note" role="region" aria-live="polite"></div>
             </div>
@@ -1052,10 +1054,10 @@
             <div class="entry-right">
               <div class="visual-card">
                 <div class="visual-title">
-                  <span>오디오 분리 캡처 · 로컬 전사 · 화자추정 입력 격리 흐름</span>
+                  <span>오디오 분리 캡처 · MLX 다국어 전사/화자분리 · 원문 격리 회의록 흐름</span>
                   <span>음성 로컬 보존 · 원문만 회의록 입력</span>
                 </div>
-                <svg class="arch-svg" viewBox="0 0 720 218" role="img" aria-label="Record-Brief 오디오 분리 캡처, faster-whisper 전사, 화자추정 격리 및 회의록 생성 흐름도">
+                <svg class="arch-svg" viewBox="0 0 720 218" role="img" aria-label="Record-Brief 오디오 분리 캡처, Cohere Transcribe 2 및 Sortformer 로컬 전사·화자 분리, 회의록 생성 흐름도">
                   <defs>
                     <marker id="arr-rb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                       <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--svg-muted)"/>
@@ -1076,29 +1078,30 @@
                   <line x1="190" y1="108" x2="216" y2="108" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-rb)"/>
 
                   <!-- Step 2: Local STT -->
-                  <rect x="220" y="54" width="160" height="108" rx="6" fill="var(--svg-accent-fill)" stroke="var(--svg-accent)"/>
-                  <text x="230" y="74" font-size="10" font-weight="700" fill="var(--svg-accent)">02 LOCAL STT</text>
-                  <text x="230" y="93" font-size="12" font-weight="700" fill="var(--svg-ink)">faster-whisper</text>
-                  <text x="230" y="112" font-size="10.5" fill="var(--svg-muted)">타임스탬프 한국어 전사</text>
-                  <text x="230" y="128" font-size="10.5" fill="var(--svg-muted)">샘플레이트 변환·클리핑 방지</text>
-                  <text x="230" y="148" font-size="10.5" font-weight="700" fill="var(--svg-ink)">→ 녹취록.md (원문)</text>
+                  <rect x="220" y="50" width="164" height="116" rx="6" fill="var(--svg-accent-fill)" stroke="var(--svg-accent)"/>
+                  <text x="230" y="70" font-size="10" font-weight="700" fill="var(--svg-accent)">02 LOCAL MLX STT</text>
+                  <text x="230" y="89" font-size="11.5" font-weight="700" fill="var(--svg-ink)">Cohere 2 · Sortformer</text>
+                  <text x="230" y="108" font-size="10.2" fill="var(--svg-muted)">한·일·영 7개 언어 조합</text>
+                  <text x="230" y="124" font-size="10.2" fill="var(--svg-muted)">구간 연속성 검사·Whisper 폴백</text>
+                  <text x="230" y="140" font-size="10.2" fill="var(--svg-muted)">음성 화자 분리(최대 4인)</text>
+                  <text x="230" y="158" font-size="10.2" font-weight="700" fill="var(--svg-ink)">→ 녹취록.md (원문)</text>
 
                   <!-- Branch out -->
-                  <path d="M 380 86 L 424 56" fill="none" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-rb)"/>
-                  <path d="M 380 130 L 424 156" fill="none" stroke="var(--svg-ok)" stroke-width="1.6" marker-end="url(#arr-rb-ok)"/>
+                  <path d="M 384 86 L 424 56" fill="none" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-rb)"/>
+                  <path d="M 384 130 L 424 156" fill="none" stroke="var(--svg-ok)" stroke-width="1.6" marker-end="url(#arr-rb-ok)"/>
 
-                  <!-- Top branch: Isolated speaker guess -->
+                  <!-- Top branch: Isolated speaker file -->
                   <rect x="428" y="16" width="278" height="76" rx="6" fill="var(--svg-danger-fill)" stroke="var(--svg-danger)" stroke-dasharray="4 3"/>
-                  <text x="440" y="36" font-size="10" font-weight="700" fill="var(--svg-danger)">격리 산출물 · 회의록 입력 제외</text>
-                  <text x="440" y="55" font-size="12" font-weight="700" fill="var(--svg-ink)">녹취록_화자추정.md (문맥 추정)</text>
-                  <text x="440" y="74" font-size="10.5" fill="var(--svg-muted)">음성 화자분리 아님 명시 · 환각 전파 원천 차단</text>
+                  <text x="440" y="36" font-size="10" font-weight="700" fill="var(--svg-danger)">분리 산출물 · 회의록 입력 제외</text>
+                  <text x="440" y="55" font-size="12" font-weight="700" fill="var(--svg-ink)">음성 화자분리본 / 전사_확인.md</text>
+                  <text x="440" y="74" font-size="10.5" fill="var(--svg-muted)">겹침·미확인 표기 · 오류 전파 원천 차단</text>
 
                   <!-- Bottom branch: Minutes from raw transcript -->
                   <rect x="428" y="112" width="278" height="90" rx="6" fill="var(--svg-ok-fill)" stroke="var(--svg-ok)"/>
-                  <text x="440" y="132" font-size="10" font-weight="700" fill="var(--svg-ok)">원문 녹취만 입력 · AI CLI 생성</text>
+                  <text x="440" y="132" font-size="10" font-weight="700" fill="var(--svg-ok)">원문 녹취만 입력 · AI CLI / 로컬 모드</text>
                   <text x="440" y="151" font-size="12" font-weight="700" fill="var(--svg-ink)">회의록.md + meta.json</text>
-                  <text x="440" y="170" font-size="10.5" fill="var(--svg-muted)">codex / agy CLI (한도 제한 시 AGY 전환)</text>
-                  <text x="440" y="186" font-size="10.5" fill="var(--svg-muted)">표준 회의록 · 간략 브리핑 · 심층 분석 선택</text>
+                  <text x="440" y="170" font-size="10.5" fill="var(--svg-muted)">AGY / Codex / Claude CLI (자동 전환 없음)</text>
+                  <text x="440" y="186" font-size="10.5" fill="var(--svg-muted)">완전 로컬 전용 모드 · 누락 산출물 복구 지원</text>
                 </svg>
               </div>
 
@@ -1106,15 +1109,16 @@
                 <details class="acc" id="rb-quality">
                   <summary>
                     <span class="acc-head-left">
-                      <span class="acc-tag">입력 격리 · 보호</span>
-                      <span>화자추정 입력 오염 차단 &amp; 원본 트랙·저장 보호</span>
+                      <span class="acc-tag">전사 검증 · 복구</span>
+                      <span>구간 연속성·대체 인식(<code>speech.py</code>) &amp; 원문 격리·원본 보호</span>
                     </span>
                     <span class="acc-plus">+</span>
                   </summary>
                   <div class="acc-body">
-                    <p>텍스트 문맥으로 추정한 <code>녹취록_화자추정.md</code>는 참고용 별도 파일로 분리해 안내문을 붙이고, 회의록 생성에는 항상 원문 <code>녹취록.md</code>만 입력하도록 코드와 테스트로 강제해 추정 오류가 회의록으로 번지지 않게 했습니다.</p>
-                    <p>녹음·저장·AI 처리 중에는 메뉴 종료를 차단하고, 대면 녹음은 파일 저장이 성공한 뒤에만 메모리 버퍼를 비워 저장 실패 시 재시도할 수 있게 했습니다. 온라인 오디오 믹싱이나 회의록 생성이 실패해도 <code>microphone.wav</code>·<code>system.wav</code> 원본 트랙은 보존합니다.</p>
+                    <p><code>speech.py</code>에서 저음량 지점으로 분할하고 첫~마지막 샘플 구간 연속성을 검증하며, 빈 출력·긴 공백·반복·선택 언어 밖 문자가 감지되면 대체 인식을 시도해 <code>전사_확인.md</code>에 기록합니다. Sortformer 음성 화자 분리본(또는 부재 시 문맥 추정본)은 참고용 파일로 분리하고 회의록 생성에는 항상 원문 <code>녹취록.md</code>만 입력하도록 코드와 테스트로 강제했습니다.</p>
+                    <p>녹음·저장·AI 처리 중에는 메뉴 종료를 차단하고, 대면 녹음은 파일 저장이 성공한 뒤에만 메모리 버퍼를 비워 저장 실패 시 재시도할 수 있게 했습니다. AI 인증 만료·한도 초과 시에도 원본 트랙(<code>microphone.wav</code>·<code>system.wav</code>)과 녹취를 보존해 누락된 화자분리본·회의록만 별도 복구할 수 있습니다.</p>
                     <div class="test-link-row">
+                      <a class="test-link" href="https://github.com/Felix0708/Record-Brief/blob/main/speech.py" target="_blank" rel="noopener noreferrer">speech.py ↗</a>
                       <a class="test-link" href="https://github.com/Felix0708/Record-Brief/blob/main/test_recording.py" target="_blank" rel="noopener noreferrer">test_recording.py ↗</a>
                       <a class="test-link" href="https://github.com/Felix0708/Record-Brief/blob/main/test_capture.swift" target="_blank" rel="noopener noreferrer">test_capture.swift ↗</a>
                     </div>
@@ -1125,12 +1129,12 @@
                   <summary>
                     <span class="acc-head-left">
                       <span class="acc-tag">권한 · 경계 명시</span>
-                      <span>온라인 오디오 권한 차단 · 외부 전달 범위 투명화</span>
+                      <span>온라인 오디오 권한 차단 · 완전 로컬 모드 · 외부 전달 경계 투명화</span>
                     </span>
                     <span class="acc-plus">+</span>
                   </summary>
                   <div class="acc-body">
-                    <p>온라인 녹음은 화면·시스템 오디오 기록 권한을 얻지 못하면 시작 자체를 막고 마이크 단독 녹음으로 몰래 대체하지 않으며, 화면 영상은 저장하지 않습니다. 음성 전사는 로컬 <code>faster-whisper</code>로 처리하되 회의록 단계에서 녹취 텍스트가 선택한 AI CLI로 전달되는 경계와 <code>Codex → AGY</code> 한도 전환 동작을 문서와 메타데이터(<code>meta.json</code>)에 투명하게 남겼습니다.</p>
+                    <p>온라인 녹음은 화면·시스템 오디오 기록 권한을 얻지 못하면 시작 자체를 막고 마이크 단독 녹음으로 몰래 대체하지 않으며, 화면 영상은 저장하지 않습니다. 음성 전사(<code>Cohere Transcribe 2</code>·<code>Whisper</code>)와 화자 분리(<code>Sortformer</code>)는 로컬 MLX로 처리하며, 외부 AI CLI(<code>AGY</code>·<code>Codex</code>·<code>Claude</code>)로 자동 전환하지 않고 외부 전송을 완전히 차단하는 <strong>로컬 녹취·화자 분리만</strong> 모드와 상세 처리 상태를 <code>meta.json</code>에 남겼습니다.</p>
                   </div>
                 </details>
               </div>
@@ -1227,35 +1231,35 @@
                 <a class="tl-bar" href="#career-skt" style="left:96.3%; width:3.7%;" title="SK텔레콤 Data Platform Engineer (2026.10~현재)" aria-label="SK텔레콤"></a>
               </div>
             </div>
-            <!-- 2026.07(m=54) ~ 2026.09(m=57): left 90.0%, width 5.0% -->
+            <!-- 2026.07(m=54) ~ 2026.12(m=60): left 90.0%, width 10.0% -->
             <div class="tl-row" data-kind="solo">
-              <div class="tl-name">Stock Briefing<span>2026.07 — 2026.09 · Live</span></div>
+              <div class="tl-name">Stock Briefing<span>2026.07 — 2026.12 · Live</span></div>
               <div class="tl-track">
                 <span class="tl-tag-left" style="right:11.2%;">한·미·일 공시 RAG · Vercel Live</span>
-                <a class="tl-bar solo" href="#proj-stock-briefing" style="left:90.0%; width:5.0%;" title="Stock Briefing (2026.07~2026.09)" aria-label="Stock Briefing"></a>
+                <a class="tl-bar solo" href="#proj-stock-briefing" style="left:90.0%; width:10.0%;" title="Stock Briefing (2026.07~2026.12)" aria-label="Stock Briefing"></a>
               </div>
             </div>
-            <!-- 2026.08(m=55) ~ 2026.10(m=58): left 91.7%, width 5.0% -->
+            <!-- 2026.08(m=55) ~ 2026.12(m=60): left 91.7%, width 8.3% -->
             <div class="tl-row" data-kind="solo">
-              <div class="tl-name">Stock Trading<span>2026.08 — 2026.10</span></div>
+              <div class="tl-name">Stock Trading<span>2026.08 — 2026.12</span></div>
               <div class="tl-track">
                 <span class="tl-tag-left" style="right:9.5%;">상태머신 · 리스크 게이트 · 다중 LLM 폴백</span>
-                <a class="tl-bar solo" href="#proj-stock-trading" style="left:91.7%; width:5.0%;" title="Stock Trading (2026.08~2026.10)" aria-label="Stock Trading"></a>
+                <a class="tl-bar solo" href="#proj-stock-trading" style="left:91.7%; width:8.3%;" title="Stock Trading (2026.08~2026.12)" aria-label="Stock Trading"></a>
               </div>
             </div>
-            <!-- 2026.09(m=56) ~ 2026.09.30(m=57): left 93.3%, width 1.7% (min-width 14px) -->
+            <!-- 2026.09(m=56) ~ 2026.12(m=60): left 93.3%, width 6.7% -->
             <div class="tl-row" data-kind="solo">
-              <div class="tl-name">Record-Brief<span>2026.09</span></div>
+              <div class="tl-name">Record-Brief<span>2026.09 — 2026.12</span></div>
               <div class="tl-track">
-                <span class="tl-tag-left" style="right:8.2%;">로컬 음성 전사 · 오디오 분리 캡처</span>
-                <a class="tl-bar solo" href="#proj-record-brief" style="left:93.3%; width:2.5%;" title="Record-Brief (2026.09)" aria-label="Record-Brief"></a>
+                <span class="tl-tag-left" style="right:8.2%;">Cohere·Sortformer 7언어 전사·화자분리</span>
+                <a class="tl-bar solo" href="#proj-record-brief" style="left:93.3%; width:6.7%;" title="Record-Brief (2026.09~2026.12)" aria-label="Record-Brief"></a>
               </div>
             </div>
             <!-- 2026.12(m=58.8) ~ 2026.12.26(m=60): left 97.5%, width 2.5% -->
             <div class="tl-row" data-kind="solo">
               <div class="tl-name">KR/JP Payroll Guard<span>2026.12 · LangGraph · MCP · Eval</span></div>
               <div class="tl-track">
-                <span class="tl-tag-left" style="right:4.2%;">HITL · MCP Read/Write · 12케이스 Eval</span>
+                <span class="tl-tag-left" style="right:4.2%;">HITL · MCP Read/Write · PDF PII 마스킹 · Eval</span>
                 <a class="tl-bar solo" href="#proj-krjp-payroll" style="left:97.5%; width:2.5%;" title="KR/JP Payroll Guard (2026.12)" aria-label="KR/JP Payroll Guard"></a>
               </div>
             </div>
