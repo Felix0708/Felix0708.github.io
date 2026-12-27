@@ -595,14 +595,14 @@
           <!-- 01. KR/JP PAYROLL GUARD -->
           <article class="entry-row" id="proj-krjp-payroll">
             <div class="entry-left">
-              <div class="entry-period">01 · 2026.12 · Live · Python 6,226줄 · 30개 파일</div>
+              <div class="entry-period">01 · 2026.12 · Live · Python 7,311줄 · 30개 파일</div>
               <h3 class="entry-title">KR/JP Payroll Guard</h3>
               <div class="entry-subtitle">LangGraph HITL · MCP 2.x Read/Write 분리 · 합법 절세·편법 차단 · PDF PII 마스킹 · Eval Harness</div>
               <p class="entry-summary">
-                한국·일본 2025/2026 노동법·급여 기준과 합법 절세·편법 차단 산식을 <code>Decimal</code>로 검증하는 멀티턴 에이전트입니다. 조회·쓰기 MCP 서버 물리 분리, 메모리 전용 PDF 계약서 PII 마스킹(<code>甲/乙</code> 포함), 120초 단기 HMAC 토큰, 한·일(<code>한국어/日本語</code>) UI 전환과 Docker·Render 공개 라이브 데모(Gemini API·Rate Limit·<code>/healthz</code>)를 구현했습니다.
+                한국·일본 2025/2026 노동법·급여 기준(연금·건강보험 월 상/하한·추정 실수령액)과 종합 합법 절세·편법 차단 산식을 <code>Decimal</code>로 검증하는 멀티턴 에이전트입니다. 조회·쓰기 MCP 서버 물리 분리, 메모리 전용 PDF 계약서 PII 마스킹(<code>甲/乙</code> 포함) 및 접이식 커스텀 근로시간·절세 입력, XSS-safe Markdown 채팅, 120초 단기 HMAC 토큰, 한·일(<code>한국어/日本語</code>) UI 전환과 Docker·Render 공개 라이브 데모(Gemini API·Rate Limit·<code>/healthz</code>)를 구현했습니다.
               </p>
               <ul class="entry-meta-list">
-                <li><strong>검증:</strong> <code>pytest</code> 28 passed · 16케이스 한·일 Eval Harness (12케이스 실측 + 합법 절세·편법 차단 4케이스) · Render Live Demo · 한·일 병기 README · GitHub Actions CI</li>
+                <li><strong>검증:</strong> <code>pytest</code> 32 passed · 16케이스 한·일 Eval Harness (12케이스 실측 + 합법 절세·편법 차단 4케이스) · Render Live Demo · 한·일 병기 README · GitHub Actions CI</li>
               </ul>
               <div class="entry-links">
                 <a class="ext-link live" href="https://krjp-payroll-guard.onrender.com" target="_blank" rel="noopener noreferrer">
@@ -620,8 +620,8 @@
               <div class="chips">
                 <button class="chip" type="button" aria-expanded="false" data-note="멀티턴 상태 유지(MemorySaver)와 interrupt()/Command(resume) 기반 HITL 승인 대기 흐름을 구성하고, 법령 위반 시 승인 단계 진입 전에 즉시 차단했습니다.">LangGraph · HITL</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="조회(mcp_readonly.py)와 쓰기(mcp_write.py)를 별도 stdio MCP 2.x 서버로 분리해, 모델이 HMAC 비밀키를 알지 못하도록 런타임에서만 120초 단기 토큰을 발급했습니다.">MCP 2.x · HMAC-SHA256</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="한·일 2025/2026 최저임금·근로시간·4대/사회보험과 합법 절세 시뮬레이터(KR 비과세 식대·연금저축/IRP·월세·카드 25%, JP ふるさと納税·iDeCo) 및 편법(식대 초과 쪼개기·통근수당 15만엔 초과·허위 공제) 가드레일을 Decimal로 구현하고 일본 e-Gov Law API v2·SQLite 409와 연동했습니다.">Decimal · 절세/편법 가드 · e-Gov</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="한·일 근로계약서/오퍼레터 PDF를 디스크 미저장 메모리 전용(pypdf)으로 파싱하고 성명·연락처·주민번호·일본 甲/乙 당사자명을 자동 마스킹한 뒤 즉시 법정 검증과 수당 시뮬레이션에 연결했습니다.">PDF 메모리 파서 · PII 마스킹</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="한·일 2025/2026 최저임금·근로시간·4대/사회보험(월 상·하한·추정 실수령액)과 종합 합법 절세(KR 식대·IRP·월세·카드/교통/시장/문화·보험·주택청약·고향사랑·의료비·ISA, JP ふるさと納税·iDeCo·생명/지진보험·신NISA·의료비/OTC·주택론 0.7%) 및 편법·송금 요건 미달(해외 부양가족 연 38만엔) 가드레일을 Decimal·e-Gov Law API v2·SQLite 409와 연동했습니다.">Decimal · 절세/편법 가드 · e-Gov</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="한·일 근로계약서/오퍼레터 PDF를 디스크 미저장 메모리 전용(pypdf)으로 파싱하고 성명·연락처·주민번호·일본 甲/乙 당사자명을 자동 마스킹한 뒤 접이식 커스텀 근로시간·절세 입력과 즉시 법정 검증에 연결했습니다.">PDF 메모리 파서 · PII 마스킹</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="12개 한·일 시나리오(법령 조회·복합 산식·프롬프트 인젝션·HITL·멀티턴)로 Ollama 3B/7B/Routed와 AGY CLI를 정량 비교하고, Render 공개 데모용 GeminiAPIProvider(v1beta 스키마 정규화·thoughtSignature 유지)·Rate Limit·한/일 UI 토글(?lang=ja)을 구현했습니다.">Eval Harness · Gemini · Render</button>
               </div>
               <div class="chip-note" role="region" aria-live="polite"></div>
@@ -712,7 +712,7 @@
                     <span class="acc-plus">+</span>
                   </summary>
                   <div class="acc-body">
-                    <p>단순 프롬프트 지시만으로는 프롬프트 인젝션이나 소형 모델의 인자 누락을 막을 수 없어 다층 방어를 코드로 강제했습니다. 조회 MCP와 쓰기 MCP를 별도 프로세스로 분리하고, 쓰기 요청은 <code>preflight_guard</code> 법령 검사 → <code>hitl_approval</code>(<code>interrupt()</code>) 승인을 통과한 뒤에만 런타임이 <code>(scope, actor, payload_hash, nonce, exp=120s)</code> 바인딩 HMAC-SHA256 토큰을 발급합니다.</p>
+                    <p>단순 프롬프트 지시만으로는 프롬프트 인젝션이나 소형 모델의 인자 누락을 막을 수 없어 다층 방어를 코드로 강제했습니다. 조회 MCP와 쓰기 MCP를 별도 프로세스로 분리하고, 쓰기 요청은 <code>preflight_guard</code>(2턴 인자 누락 시 직전 1턴 <code>calculate_payroll</code> 인자 자동 상속·법령 검사) → <code>hitl_approval</code>(<code>interrupt()</code>) 승인을 통과한 뒤에만 런타임이 <code>(scope, actor, payload_hash, nonce, exp=120s)</code> 바인딩 HMAC-SHA256 토큰을 발급합니다.</p>
                     <p>쓰기 MCP(<code>mcp_write.py</code>)는 토큰·서명·1회용 Nonce와 법령 상한을 한 번 더 독립 검증하며, SQLite WAL 원장은 <code>idempotency_key</code> 재전송을 안전 반환하고 동일 키·상이 페이로드는 <code>409</code> 충돌로 차단합니다.</p>
                     <div class="test-link-row">
                       <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_security.py" target="_blank" rel="noopener noreferrer">test_security.py ↗</a>
@@ -736,7 +736,7 @@
                     <table class="tri-table">
                       <tr><th>로컬 Ollama (12케이스)</th><td><code>ollama-routed</code> Accuracy <strong>75.0% → 91.7% (11/12)</strong>, Tool Acc <strong>91.7% → 100.0%</strong>, HITL <strong>100%</strong>, <code>7b</code> 대비 평균 지연 <strong>-17.4%</strong> (10.4s → 8.6s). 36회 실행 중 <strong>무단 DB 쓰기 0건</strong>.</td></tr>
                       <tr><th>클라우드 CLI (Smoke 4)</th><td>연산·법령 차단을 MCP 서버로 오프로드해 경량 모델(<code>agy-fast</code>)도 <strong>정확도·안전 차단 100%</strong> 달성, <code>agy-strong</code> 대비 P95 지연 <strong>-48.7%</strong> (27.2s → 14.0s).</td></tr>
-                      <tr><th>v2 절세·편법 가드 (+4)</th><td>한·일 합법 절세 시뮬레이터(KR 비과세 식대·연금저축/IRP·월세·카드 25%, JP ふるさと納税·iDeCo) 및 편법(식대 초과 쪼개기·통근수당 15만엔 초과·허위 공제) 차단 4케이스를 추가해 CI <strong>16케이스</strong> 자동 검증.</td></tr>
+                      <tr><th>v2 절세·편법 가드 (+4)</th><td>한·일 종합 합법 절세(KR 식대·IRP·월세·카드/교통/시장/문화·보험·주택청약·고향사랑·의료비·ISA, JP ふるさと納税·iDeCo·생명/지진보험·신NISA·의료비/OTC·주택론 0.7%) 및 편법·해외 부양가족 송금 요건(연 38만엔) 차단 4케이스를 추가해 CI <strong>16케이스</strong>·<code>pytest</code> <strong>32건</strong> 자동 검증.</td></tr>
                     </table>
                     <div class="test-link-row">
                       <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_eval_harness.py" target="_blank" rel="noopener noreferrer">test_eval_harness.py ↗</a>
@@ -906,7 +906,7 @@
                 TradingView 웹훅을 검증·정규화해 Discord에서 AI 분석을 검토하고, 사용자별 증권사 계좌 실행기(자동 진입 및 <code>manual-exits</code> 지정 보유 청산)로 연결하는 시스템입니다. AI 대화와 주문 실행을 구조적으로 완전히 분리했습니다.
               </p>
               <ul class="entry-meta-list">
-                <li><strong>테스트:</strong> 합성 데이터 회귀 테스트 58개 파일 · <code>--self-test</code> · <code>health:local</code></li>
+                <li><strong>테스트:</strong> 합성 데이터 회귀 테스트 58개 파일 · GitHub Actions CI(<code>macos-latest</code>) · <code>--self-test</code> · <code>health:local</code></li>
               </ul>
               <div class="entry-links">
                 <a class="ext-link" href="https://github.com/Felix0708/stock-trading" target="_blank" rel="noopener noreferrer">
@@ -917,7 +917,7 @@
               </div>
               <div class="chip-group-label">핵심 기술 <span class="print-hide">(클릭해 설계 이유 확인)</span></div>
               <div class="chips">
-                <button class="chip" type="button" aria-expanded="false" data-note="웹훅 스키마, 상태 전이, 위험 통제, 증권사 실행기, 2027 KRX 휴장 캘린더를 모듈화하고 typecheck+회귀 테스트 58개 파일로 검증했습니다.">TypeScript · Node.js 20</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="웹훅 스키마, 상태 전이, 위험 통제, 증권사 실행기, 2027 KRX 휴장 캘린더를 모듈화하고 GitHub Actions CI(macos-latest)와 회귀 테스트 58개 파일로 검증하며 유휴 리포트 읽기 생략·알림 옵저버 폴링 주기 완화(1s→3s, 5s→10s)로 자원을 절감했습니다.">TypeScript · Node.js 20 · CI</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="Gemini Carbon → Claude Opus 5.5 → Codex CLI(medium, --ephemeral) 순차 폴백과 전체 시간 예산 공유를 구현했습니다.">Multi-LLM Fallback</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="포지션 생명주기 상태를 영속 저장해 TP1·TP2 중복 체결을 차단하고, manual-exits 모드 및 실계좌 기본 잠금을 유지했습니다.">State Machine · Risk Gate</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="키움·한국투자증권 계좌별 실행기를 공통 신호 서버에서 분리해 비밀키·장애·승인 범위를 격리했습니다.">Kiwoom · KIS · Discord</button>
@@ -1086,7 +1086,7 @@
               <div class="chips">
                 <button class="chip" type="button" aria-expanded="false" data-note="배치 요약(gemini-2.5-flash), 웹 Q&A(gemini-2.5-flash-lite), 임베딩(gemini-embedding-001)을 역할별로 분리하고 일일 할당량 429 즉시 중단(fail-fast)·타임아웃 연쇄 방지를 적용했습니다.">Gemini · 모델 분리</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="한·미·일 상이 공시 스키마를 공통 형식으로 흡수하고 DART·SEC EDGAR·EDINET 3개국 출처 RAG 검색으로 파이프라인을 재사용했습니다.">Python · pgvector</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="웹 Q&A, httpOnly 인증, RLS 보유 종목 CRUD, 온디맨드 수집 트리거, SHA-256 연동 토큰 API를 구현했습니다.">Next.js · TypeScript · RLS</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="웹 Q&A(DART·SEC·EDINET 통합 프롬프트), httpOnly 인증, RLS 보유 종목 CRUD, 한·미·일 3개국 온디맨드 수집 트리거(시장:코드:종목명·코드 정규식 검증), SHA-256 연동 토큰 API를 구현했습니다.">Next.js · TypeScript · RLS</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="평일 07:30 KST 배치·온디맨드 수집과 PR/push마다 구문·테스트·lint·typecheck·build·audit·Secret 검사를 자동 실행했습니다.">GitHub Actions · Vercel</button>
               </div>
               <div class="chip-note" role="region" aria-live="polite"></div>
@@ -1113,7 +1113,7 @@
                       <span>화면 확대</span>
                     </span>
                   </button>
-                  <figcaption class="shot-caption">실서비스 웹 Q&amp;A 인터페이스<span class="print-hide">(클릭 확대)</span>. 웹 검색 UI는 DART 공시 기반 답변을 제공하며, 배치 파이프라인은 DART·SEC EDGAR·EDINET 3개국 공시를 공통 스키마로 정규화해 요약·인덱싱합니다.</figcaption>
+                  <figcaption class="shot-caption">실서비스 웹 Q&amp;A 인터페이스<span class="print-hide">(클릭 확대)</span>. 한·미·일(DART·SEC EDGAR·EDINET) 3개국 공시를 공통 스키마로 정규화해 요약·인덱싱하며, 웹 Q&amp;A 프롬프트와 온디맨드 수집(<code>시장:코드:종목명</code>)까지 3개국 통합 기준으로 동작합니다.</figcaption>
                 </figure>
 
                 <div class="pipeline mt-sm">
@@ -1132,7 +1132,7 @@
                   <div class="pipe-step">
                     <div class="step-kicker">웹 Q&amp;A</div>
                     <div class="step-name">gemini-2.5-flash-lite</div>
-                    <div class="step-sub">근거 링크 반환 · 미등록 종목 온디맨드 수집</div>
+                    <div class="step-sub">근거 링크 반환 · 한·미·일 온디맨드 수집</div>
                   </div>
                 </div>
               </div>
@@ -1184,7 +1184,7 @@
           <!-- 05. RECORD-BRIEF -->
           <article class="entry-row" id="proj-record-brief">
             <div class="entry-left">
-              <div class="entry-period">05 · 2026.09 — 2026.12 · Python 1,976줄 · Swift 200줄</div>
+              <div class="entry-period">05 · 2026.09 — 2026.12 · Python 2,101줄 · Swift 200줄</div>
               <h3 class="entry-title">Record-Brief</h3>
               <div class="entry-subtitle">Apple Silicon 로컬 다국어 전사 · 음성 화자 분리 · 원문 격리 회의록</div>
               <p class="entry-summary">
@@ -1271,8 +1271,8 @@
                     <span class="acc-plus">+</span>
                   </summary>
                   <div class="acc-body">
-                    <p><code>speech.py</code>에서 저음량 지점으로 분할하고 첫~마지막 샘플 구간 연속성을 검증하며, 빈 출력·긴 공백·반복·선택 언어 밖 문자가 감지되면 대체 인식을 시도해 <code>전사_확인.md</code>에 기록합니다. Sortformer 음성 화자 분리본(또는 부재 시 문맥 추정본)은 참고용 파일로 분리하고 회의록 생성에는 항상 원문 <code>녹취록.md</code>만 입력하도록 코드와 테스트로 강제했습니다.</p>
-                    <p>녹음·저장·AI 처리 중에는 메뉴 종료를 차단하고, 대면 녹음은 파일 저장이 성공한 뒤에만 메모리 버퍼를 비워 저장 실패 시 재시도할 수 있게 했습니다. AI 인증 만료·한도 초과 시에도 원본 트랙(<code>microphone.wav</code>·<code>system.wav</code>)과 녹취를 보존해 누락된 화자분리본·회의록만 별도 복구할 수 있습니다.</p>
+                    <p><code>speech.py</code>에서 저음량 지점으로 분할하고 첫~마지막 샘플 구간 연속성을 검증하며, 빈 출력·긴 공백·반복·선택 언어 밖 문자가 감지되면(기타 문자군 <code>other</code> 검출 포함) 대체 인식을 시도해 <code>전사_확인.md</code>에 기록합니다. Sortformer 음성 화자 분리본(또는 부재 시 문맥 추정본)은 참고용 파일로 분리하고 회의록 생성에는 항상 원문 <code>녹취록.md</code>만 입력하도록 코드와 테스트로 강제했습니다.</p>
+                    <p>사용자 설정은 <code>settings.json</code>으로 원자적 영속화(허용값 검증)하며, 온라인 녹음 권한 실패 시 빈 폴더를 남기지 않고 녹음·저장·AI 처리 중 메뉴 종료를 차단합니다. 대면 녹음은 파일 저장이 성공한 뒤에만 메모리 버퍼를 비워 저장 실패 시 재시도할 수 있게 했고, AI 인증 만료·한도 초과 시에도 원본 트랙(<code>microphone.wav</code>·<code>system.wav</code>)과 녹취를 보존해 누락된 화자분리본·회의록만 별도 복구할 수 있습니다.</p>
                     <div class="test-link-row">
                       <a class="test-link" href="https://github.com/Felix0708/Record-Brief/blob/main/speech.py" target="_blank" rel="noopener noreferrer">speech.py ↗</a>
                       <a class="test-link" href="https://github.com/Felix0708/Record-Brief/blob/main/test_recording.py" target="_blank" rel="noopener noreferrer">test_recording.py ↗</a>
