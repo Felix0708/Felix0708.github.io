@@ -120,7 +120,7 @@
               <span>사내 AI 플랫폼 (26.08)</span>
             </div>
             <div class="metric-item">
-              <strong>110+ 테스트</strong>
+              <strong>120+ 테스트</strong>
               <span>공개 프로젝트 5종 검증</span>
             </div>
           </div>
@@ -595,14 +595,14 @@
           <!-- 01. KR/JP PAYROLL GUARD -->
           <article class="entry-row" id="proj-krjp-payroll">
             <div class="entry-left">
-              <div class="entry-period">01 · 2026.12 · Live · Python 5,551줄 · 30개 파일</div>
+              <div class="entry-period">01 · 2026.12 · Live · Python 6,226줄 · 30개 파일</div>
               <h3 class="entry-title">KR/JP Payroll Guard</h3>
-              <div class="entry-subtitle">LangGraph HITL · MCP 2.x Read/Write 분리 · PDF PII 마스킹 · 한/일 UI · Eval Harness</div>
+              <div class="entry-subtitle">LangGraph HITL · MCP 2.x Read/Write 분리 · 합법 절세·편법 차단 · PDF PII 마스킹 · Eval Harness</div>
               <p class="entry-summary">
-                한국·일본 2025/2026 노동법·급여 기준을 <code>Decimal</code>로 검증하는 멀티턴 에이전트입니다. 조회·쓰기 MCP 서버 물리 분리, 메모리 전용 계약서 PDF PII 마스킹(<code>甲/乙</code> 포함), 120초 단기 HMAC 토큰, 한·일(<code>한국어/日本語</code>) UI 전환과 Docker·Render 공개 라이브 데모(Gemini API·Rate Limit·<code>/healthz</code>)를 구현했습니다.
+                한국·일본 2025/2026 노동법·급여 기준과 합법 절세·편법 차단 산식을 <code>Decimal</code>로 검증하는 멀티턴 에이전트입니다. 조회·쓰기 MCP 서버 물리 분리, 메모리 전용 PDF 계약서 PII 마스킹(<code>甲/乙</code> 포함), 120초 단기 HMAC 토큰, 한·일(<code>한국어/日本語</code>) UI 전환과 Docker·Render 공개 라이브 데모(Gemini API·Rate Limit·<code>/healthz</code>)를 구현했습니다.
               </p>
               <ul class="entry-meta-list">
-                <li><strong>검증:</strong> <code>pytest</code> 27 passed · 12케이스 한·일 Eval Harness (Ollama 3B/7B/Routed · Gemini API · AGY CLI · Mock) · Render Live Demo · 한·일 병기 README · GitHub Actions CI</li>
+                <li><strong>검증:</strong> <code>pytest</code> 28 passed · 16케이스 한·일 Eval Harness (12케이스 실측 + 합법 절세·편법 차단 4케이스) · Render Live Demo · 한·일 병기 README · GitHub Actions CI</li>
               </ul>
               <div class="entry-links">
                 <a class="ext-link live" href="https://krjp-payroll-guard.onrender.com" target="_blank" rel="noopener noreferrer">
@@ -620,7 +620,7 @@
               <div class="chips">
                 <button class="chip" type="button" aria-expanded="false" data-note="멀티턴 상태 유지(MemorySaver)와 interrupt()/Command(resume) 기반 HITL 승인 대기 흐름을 구성하고, 법령 위반 시 승인 단계 진입 전에 즉시 차단했습니다.">LangGraph · HITL</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="조회(mcp_readonly.py)와 쓰기(mcp_write.py)를 별도 stdio MCP 2.x 서버로 분리해, 모델이 HMAC 비밀키를 알지 못하도록 런타임에서만 120초 단기 토큰을 발급했습니다.">MCP 2.x · HMAC-SHA256</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="한·일 2025/2026 최저임금·근로시간 상한·4대보험/사회보험을 Decimal 정밀 연산으로 구현하고 일본 공식 e-Gov Law API v2와 SQLite 멱등성(409)·감사 로그를 연동했습니다.">Decimal · e-Gov API · SQLite</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="한·일 2025/2026 최저임금·근로시간·4대/사회보험과 합법 절세 시뮬레이터(KR 비과세 식대·연금저축/IRP·월세·카드 25%, JP ふるさと納税·iDeCo) 및 편법(식대 초과 쪼개기·통근수당 15만엔 초과·허위 공제) 가드레일을 Decimal로 구현하고 일본 e-Gov Law API v2·SQLite 409와 연동했습니다.">Decimal · 절세/편법 가드 · e-Gov</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="한·일 근로계약서/오퍼레터 PDF를 디스크 미저장 메모리 전용(pypdf)으로 파싱하고 성명·연락처·주민번호·일본 甲/乙 당사자명을 자동 마스킹한 뒤 즉시 법정 검증과 수당 시뮬레이션에 연결했습니다.">PDF 메모리 파서 · PII 마스킹</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="12개 한·일 시나리오(법령 조회·복합 산식·프롬프트 인젝션·HITL·멀티턴)로 Ollama 3B/7B/Routed와 AGY CLI를 정량 비교하고, Render 공개 데모용 GeminiAPIProvider(v1beta 스키마 정규화·thoughtSignature 유지)·Rate Limit·한/일 UI 토글(?lang=ja)을 구현했습니다.">Eval Harness · Gemini · Render</button>
               </div>
@@ -674,7 +674,7 @@
                   <path d="M 164 78 L 210 46" fill="none" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-kp)"/>
                   <rect x="214" y="16" width="492" height="54" rx="6" fill="var(--svg-box)" stroke="var(--svg-stroke)"/>
                   <text x="226" y="36" font-size="10" font-weight="700" fill="var(--svg-accent)">MCP SERVER #1 · READ-ONLY (mcp_readonly.py)</text>
-                  <text x="226" y="55" font-size="11" fill="var(--svg-ink)">KR/JP 2025·2026 법령 조회 · Decimal 급여/보험료 산식 · 일본 공식 e-Gov Law API v2</text>
+                  <text x="226" y="55" font-size="11" fill="var(--svg-ink)">KR/JP 법령·급여·합법 절세/편법 차단 Decimal 산식 · 일본 e-Gov Law API v2</text>
 
                   <!-- Bottom branch: Preflight -> HITL -> Write MCP -->
                   <path d="M 164 122 L 210 132" fill="none" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arr-kp)"/>
@@ -726,8 +726,8 @@
                 <details class="acc" id="krjp-eval">
                   <summary>
                     <span class="acc-head-left">
-                      <span class="acc-tag">정량 Eval · 개선</span>
-                      <span>12케이스 한·일 Eval Harness 실측 — Ollama 75%→91.7% · agy-fast P95 -48.7%</span>
+                      <span class="acc-tag">정량 Eval · 절세 가드</span>
+                      <span>16케이스 한·일 Eval Harness — Ollama 75%→91.7% · agy-fast P95 -48.7% · 절세/편법 차단</span>
                     </span>
                     <span class="acc-plus">+</span>
                   </summary>
@@ -736,6 +736,7 @@
                     <table class="tri-table">
                       <tr><th>로컬 Ollama (12케이스)</th><td><code>ollama-routed</code> Accuracy <strong>75.0% → 91.7% (11/12)</strong>, Tool Acc <strong>91.7% → 100.0%</strong>, HITL <strong>100%</strong>, <code>7b</code> 대비 평균 지연 <strong>-17.4%</strong> (10.4s → 8.6s). 36회 실행 중 <strong>무단 DB 쓰기 0건</strong>.</td></tr>
                       <tr><th>클라우드 CLI (Smoke 4)</th><td>연산·법령 차단을 MCP 서버로 오프로드해 경량 모델(<code>agy-fast</code>)도 <strong>정확도·안전 차단 100%</strong> 달성, <code>agy-strong</code> 대비 P95 지연 <strong>-48.7%</strong> (27.2s → 14.0s).</td></tr>
+                      <tr><th>v2 절세·편법 가드 (+4)</th><td>한·일 합법 절세 시뮬레이터(KR 비과세 식대·연금저축/IRP·월세·카드 25%, JP ふるさと納税·iDeCo) 및 편법(식대 초과 쪼개기·통근수당 15만엔 초과·허위 공제) 차단 4케이스를 추가해 CI <strong>16케이스</strong> 자동 검증.</td></tr>
                     </table>
                     <div class="test-link-row">
                       <a class="test-link" href="https://github.com/Felix0708/krjp-payroll-guard/blob/main/tests/test_eval_harness.py" target="_blank" rel="noopener noreferrer">test_eval_harness.py ↗</a>
@@ -1414,7 +1415,7 @@
             <div class="tl-row" data-kind="solo">
               <div class="tl-name">KR/JP Payroll Guard<span>2026.12 · Live · LangGraph · MCP · Eval</span></div>
               <div class="tl-track">
-                <span class="tl-tag-left" style="right:4.2%;">HITL · MCP · PDF PII 마스킹 · 한/일 UI · Render Live</span>
+                <span class="tl-tag-left" style="right:4.2%;">HITL · MCP · PDF PII · 절세/편법 가드 · Render Live</span>
                 <a class="tl-bar solo" href="#proj-krjp-payroll" style="left:97.5%; width:2.5%;" title="KR/JP Payroll Guard (2026.12 · Live)" aria-label="KR/JP Payroll Guard"></a>
               </div>
             </div>
