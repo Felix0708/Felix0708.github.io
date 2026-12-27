@@ -595,16 +595,21 @@
           <!-- 01. KR/JP PAYROLL GUARD -->
           <article class="entry-row" id="proj-krjp-payroll">
             <div class="entry-left">
-              <div class="entry-period">01 · 2026.12 · Python 4,901줄 · 28개 파일</div>
+              <div class="entry-period">01 · 2026.12 · Live · Python 5,551줄 · 30개 파일</div>
               <h3 class="entry-title">KR/JP Payroll Guard</h3>
-              <div class="entry-subtitle">LangGraph HITL · MCP 2.x Read/Write 분리 · PDF PII 마스킹 · Eval Harness</div>
+              <div class="entry-subtitle">LangGraph HITL · MCP 2.x Read/Write 분리 · PDF PII 마스킹 · 한/일 UI · Eval Harness</div>
               <p class="entry-summary">
-                한국·일본 2025/2026 노동법·급여 기준을 <code>Decimal</code>로 검증하는 멀티턴 에이전트입니다. 조회와 쓰기 MCP 서버를 물리 분리하고, 계약서 PDF는 메모리에서만 파싱·한/일(<code>甲/乙</code> 포함) PII 마스킹하며, 법령 위반은 HITL 전에 즉시 차단하고 승인된 요청만 120초 단기 HMAC 토큰으로 SQLite 원장에 반영합니다.
+                한국·일본 2025/2026 노동법·급여 기준을 <code>Decimal</code>로 검증하는 멀티턴 에이전트입니다. 조회·쓰기 MCP 서버 물리 분리, 메모리 전용 계약서 PDF PII 마스킹(<code>甲/乙</code> 포함), 120초 단기 HMAC 토큰, 한·일(<code>한국어/日本語</code>) UI 전환과 Docker·Render 공개 라이브 데모(Gemini API·Rate Limit·<code>/healthz</code>)를 구현했습니다.
               </p>
               <ul class="entry-meta-list">
-                <li><strong>검증:</strong> <code>pytest</code> 25 passed · 12케이스 한·일 Eval Harness (Ollama 3B/7B/Routed · AGY CLI · Mock) · 한·일 병기 README · GitHub Actions CI</li>
+                <li><strong>검증:</strong> <code>pytest</code> 27 passed · 12케이스 한·일 Eval Harness (Ollama 3B/7B/Routed · Gemini API · AGY CLI · Mock) · Render Live Demo · 한·일 병기 README · GitHub Actions CI</li>
               </ul>
               <div class="entry-links">
+                <a class="ext-link live" href="https://krjp-payroll-guard.onrender.com" target="_blank" rel="noopener noreferrer">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>Live 서비스</span>
+                  <svg class="ico-stroke" aria-hidden="true"><use href="#icon-ext"></use></svg>
+                </a>
                 <a class="ext-link" href="https://github.com/Felix0708/krjp-payroll-guard" target="_blank" rel="noopener noreferrer">
                   <svg class="ico" aria-hidden="true"><use href="#icon-github"></use></svg>
                   <span>GitHub 저장소</span>
@@ -617,7 +622,7 @@
                 <button class="chip" type="button" aria-expanded="false" data-note="조회(mcp_readonly.py)와 쓰기(mcp_write.py)를 별도 stdio MCP 2.x 서버로 분리해, 모델이 HMAC 비밀키를 알지 못하도록 런타임에서만 120초 단기 토큰을 발급했습니다.">MCP 2.x · HMAC-SHA256</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="한·일 2025/2026 최저임금·근로시간 상한·4대보험/사회보험을 Decimal 정밀 연산으로 구현하고 일본 공식 e-Gov Law API v2와 SQLite 멱등성(409)·감사 로그를 연동했습니다.">Decimal · e-Gov API · SQLite</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="한·일 근로계약서/오퍼레터 PDF를 디스크 미저장 메모리 전용(pypdf)으로 파싱하고 성명·연락처·주민번호·일본 甲/乙 당사자명을 자동 마스킹한 뒤 즉시 법정 검증과 수당 시뮬레이션에 연결했습니다.">PDF 메모리 파서 · PII 마스킹</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="12개 한·일 시나리오(법령 조회·복합 산식·프롬프트 인젝션·HITL·멀티턴)로 Ollama 3B/7B/Routed와 AGY CLI의 정확도·안전 차단율·P95 지연을 정량 비교했습니다.">Eval Harness · ModelRouter</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="12개 한·일 시나리오(법령 조회·복합 산식·프롬프트 인젝션·HITL·멀티턴)로 Ollama 3B/7B/Routed와 AGY CLI를 정량 비교하고, Render 공개 데모용 GeminiAPIProvider(v1beta 스키마 정규화·thoughtSignature 유지)·Rate Limit·한/일 UI 토글(?lang=ja)을 구현했습니다.">Eval Harness · Gemini · Render</button>
               </div>
               <div class="chip-note" role="region" aria-live="polite"></div>
             </div>
@@ -745,11 +750,11 @@
           <!-- 02. KOTOHUB -->
           <article class="entry-row" id="proj-kotohub">
             <div class="entry-left">
-              <div class="entry-period">02 · 2026.12 · Live · TypeScript 7,360줄 · 16개 소스/테스트</div>
+              <div class="entry-period">02 · 2026.12 · Live · TypeScript 8,060줄 · 17개 소스/테스트</div>
               <h3 class="entry-title">KotoHub <span style="font-size:15px;font-weight:500;color:var(--ink-muted);">言事 Hub</span></h3>
-              <div class="entry-subtitle">SQLite 3.55 WASM 온톨로지 · GraphRAG 18케이스 Eval · MCP · 디스크 SQLite 동기화</div>
+              <div class="entry-subtitle">SQLite 3.55 WASM 온톨로지 · Force-Directed 네트워크 그래프 · GraphRAG 18케이스 Eval · MCP</div>
               <p class="entry-summary">
-                문서(言·Obsidian)와 실행(事·Linear)을 하나의 Property Graph로 연결하는 Local-First 의사결정 워크스페이스입니다. 브라우저 SQLite 3.55 WASM(<code>WITH RECURSIVE</code> CTE + FTS5)으로 영향도 분석·계보 추적, Kanban DnD, Markdown 미리보기, <code>[[</code> 위키링크 자동완성을 제공하고, 로컬 디스크 <code>kotohub.sqlite</code> 실시간 동기화로 MCP Stdio 서버·로컬 AI 브리지(<code>Ollama · agy · codex · claude</code>)와 단일 DB를 공유합니다.
+                문서(言·Obsidian)와 실행(事·Linear)을 하나의 Property Graph로 연결하는 Local-First 의사결정 워크스페이스입니다. 브라우저 SQLite 3.55 WASM(<code>WITH RECURSIVE</code> CTE + FTS5)으로 영향도 분석·계보 추적, Obsidian 스타일 Force-Directed 네트워크 그래프(<code>#tag</code> 허브·타입 필터), Kanban DnD, Markdown 미리보기, <code>[[</code> 위키링크 자동완성을 제공하고, 로컬 디스크 <code>kotohub.sqlite</code> 실시간 동기화로 MCP Stdio 서버·로컬 AI 브리지(<code>Ollama · agy · codex · claude</code>)와 단일 DB를 공유합니다.
               </p>
               <ul class="entry-meta-list">
                 <li><strong>검증:</strong> <code>vitest</code> 8 passed (SQLite-WASM 코어 · Stdio MCP E2E · 승인 강제 쓰기) · 18케이스 멀티홉 GraphRAG 정량 벤치마크 · GitHub Actions CI + Pages 자동 배포</li>
@@ -771,7 +776,7 @@
                 <button class="chip" type="button" aria-expanded="false" data-note="별도 그래프 DB 없이 공식 @sqlite.org/sqlite-wasm 3.55 단일 코어 위에 nodes·edges·append-only events 테이블과 WITH RECURSIVE CTE 영향도 분석·순환 의존성 감지를 구현했습니다.">SQLite 3.55 WASM · CTE</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="SQLite FTS5(BM25) + Dense Vector RRF 하이브리드 검색에 온톨로지 Recursive CTE 그래프 확장을 결합해 18개 멀티홉 시나리오에서 100% Recall을 달성했습니다.">Ontology GraphRAG · FTS5</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="로컬 디스크(~/KotoHub/kotohub.sqlite) 실시간 자동 저장으로 Stdio MCP 서버(검색·영향도·진단·HITL 승인 쓰기) 및 로컬 AI 브리지(Ollama/agy/codex/claude)와 단일 DB를 공유합니다.">MCP Stdio · Local AI Bridge</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="Kanban 드래그&드롭, Markdown 미리보기, [[ 위키링크 자동완성, 태그 필터, IndexedDB 자동 저장, .sqlite/.md 백업·복원을 GitHub Pages 정적 앱으로 배포했습니다.">React · TypeScript · IndexedDB</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="Obsidian 스타일 Force-Directed 네트워크 그래프(#tag 토픽 허브·노드 타입 필터), Kanban 드래그&드롭, Markdown 미리보기, [[ 위키링크 자동완성, IndexedDB 자동 저장, .sqlite/.md 백업·복원을 GitHub Pages 정적 앱으로 배포했습니다.">React · Network Graph · IndexedDB</button>
               </div>
               <div class="chip-note" role="region" aria-live="polite"></div>
             </div>
@@ -1407,10 +1412,10 @@
             </div>
             <!-- 2026.12(m=58.8) ~ 2026.12.26(m=60): left 97.5%, width 2.5% -->
             <div class="tl-row" data-kind="solo">
-              <div class="tl-name">KR/JP Payroll Guard<span>2026.12 · LangGraph · MCP · Eval</span></div>
+              <div class="tl-name">KR/JP Payroll Guard<span>2026.12 · Live · LangGraph · MCP · Eval</span></div>
               <div class="tl-track">
-                <span class="tl-tag-left" style="right:4.2%;">HITL · MCP Read/Write · PDF PII 마스킹 · Eval</span>
-                <a class="tl-bar solo" href="#proj-krjp-payroll" style="left:97.5%; width:2.5%;" title="KR/JP Payroll Guard (2026.12)" aria-label="KR/JP Payroll Guard"></a>
+                <span class="tl-tag-left" style="right:4.2%;">HITL · MCP · PDF PII 마스킹 · 한/일 UI · Render Live</span>
+                <a class="tl-bar solo" href="#proj-krjp-payroll" style="left:97.5%; width:2.5%;" title="KR/JP Payroll Guard (2026.12 · Live)" aria-label="KR/JP Payroll Guard"></a>
               </div>
             </div>
             <!-- 2026.12(m=58.8) ~ 2026.12.26(m=60): left 97.5%, width 2.5% -->
