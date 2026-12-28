@@ -1349,7 +1349,7 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
 @media print {
   @page {
     size: A4;
-    margin: 12mm 13mm;
+    margin: 10mm 11mm;
   }
   :root,
   :root[data-theme="dark"],
@@ -1379,8 +1379,10 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
   body {
     background: #ffffff !important;
     color: #111111 !important;
-    font-size: 10.8px;
-    line-height: 1.5;
+    font-size: 9.9px;
+    line-height: 1.44;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .site-header,
   .section-ruler,
@@ -1442,56 +1444,120 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
   .dark-band .pipe-step .step-kicker {
     color: #1d4ed8 !important;
   }
-  .section-pad { padding: 18px 0 !important; }
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .section-pad {
+    padding: 11px 0 !important;
+  }
+  #career {
+    break-before: page;
+    page-break-before: always;
+  }
+  .section-desc {
+    margin-bottom: 10px !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .eyebrow {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
   .hero-grid,
   .entry-row {
     grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding-top: 10px !important;
+  }
+  .profile-card {
+    position: static !important;
+  }
+  .principles-list {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .principle-card {
+    padding: 10px 12px !important;
+  }
+  .entry-list {
     gap: 12px !important;
-    padding-top: 14px !important;
+  }
+  .entry-row + .entry-row {
+    border-top: 1px solid #cbd5e1 !important;
+    padding-top: 12px !important;
   }
   .entry-left {
     position: static !important;
     break-inside: avoid;
     page-break-inside: avoid;
-    break-after: avoid;
-    page-break-after: avoid;
   }
-  .entry-row + .entry-row {
-    break-before: page;
-    page-break-before: always;
-    border-top: none !important;
-    padding-top: 0 !important;
+  .entry-right {
+    gap: 8px !important;
   }
-  #career,
-  #projects,
-  #background {
-    break-before: page;
-    page-break-before: always;
+  .visual-card {
+    padding: 10px 12px !important;
   }
-  .entry-list { gap: 18px !important; }
+  .acc-group {
+    gap: 6px !important;
+  }
+  details.acc > summary {
+    padding: 7px 10px !important;
+  }
+  .acc-body {
+    padding: 0 10px 8px !important;
+  }
   .section-heading,
   .timeline-controls,
+  .visual-title,
+  .entry-title,
   details.acc > summary {
     break-after: avoid;
     page-break-after: avoid;
   }
-  .visual-card,
-  .ev-card,
+  /* Keep atomic visual/text units intact without forcing giant page gaps */
   .principle-card,
-  .bg-card,
+  .shot-figure,
+  .arch-svg,
+  .pipeline,
+  .ev-grid,
+  .ev-card,
   .metric-banner,
-  .timeline-wrap,
-  details.acc {
+  .bg-card,
+  .tl-row,
+  .tri-table tr {
     break-inside: avoid;
     page-break-inside: avoid;
   }
+  .bg-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
   .shot-trigger {
     max-height: 168px;
+    background: transparent !important;
+    border: none !important;
+    text-align: center;
   }
   .shot-trigger img {
-    object-fit: cover;
-    object-position: top;
+    width: auto !important;
+    max-width: 100% !important;
     max-height: 168px;
+    margin: 0 auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+  }
+  .arch-svg {
+    max-height: 168px;
+  }
+  .tl-row {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .site-footer {
+    padding: 10px 0 0 !important;
+    margin-top: 10px !important;
   }
   details.acc .acc-plus { display: none; }
 }
