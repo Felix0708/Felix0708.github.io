@@ -1345,11 +1345,11 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
   .pipe-arrow { display: none; }
 }
 
-/* PRINT / ATS PDF EXPORT SUPPORT */
+/* PRINT / ATS PDF EXPORT SUPPORT — 1 PART PER PAGE, ZERO SPLIT, ZERO BLANK GAPS */
 @media print {
   @page {
     size: A4;
-    margin: 10mm 11mm;
+    margin: 9mm 10.5mm;
   }
   :root,
   :root[data-theme="dark"],
@@ -1379,8 +1379,8 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
   body {
     background: #ffffff !important;
     color: #111111 !important;
-    font-size: 9.9px;
-    line-height: 1.44;
+    font-size: 9.2px;
+    line-height: 1.42;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -1449,93 +1449,143 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
     padding: 0 !important;
   }
   .section-pad {
-    padding: 11px 0 !important;
+    padding: 8px 0 !important;
   }
-  #career {
-    break-before: page;
-    page-break-before: always;
+  .section-heading {
+    font-size: 16px !important;
+    margin-bottom: 3px !important;
   }
   .section-desc {
-    margin-bottom: 10px !important;
-    break-after: avoid;
-    page-break-after: avoid;
+    font-size: 9.2px !important;
+    margin-bottom: 8px !important;
   }
-  .eyebrow {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-  .hero-grid,
-  .entry-row {
+
+  /* Page 1 compact hero so Intro + HOW I WORK + SKT fit cleanly together */
+  .hero-grid {
     grid-template-columns: 1fr !important;
-    gap: 8px !important;
-    padding-top: 10px !important;
+    gap: 10px !important;
   }
   .profile-card {
     position: static !important;
+    display: grid !important;
+    grid-template-columns: 1.35fr 1fr !important;
+    gap: 6px 14px !important;
+    align-items: center !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .profile-top {
+    margin-bottom: 0 !important;
+    gap: 10px !important;
+  }
+  .portrait {
+    width: 54px !important;
+    height: 67px !important;
+  }
+  .hero-name { font-size: 18px !important; }
+  .hero-name-en { font-size: 10px !important; }
+  .hero-role { font-size: 11px !important; margin-top: 2px !important; }
+  .hero-scope { font-size: 9px !important; }
+  .hero-statement {
+    grid-column: 1 / 2 !important;
+    margin: 0 !important;
+    font-size: 9.8px !important;
+    line-height: 1.42 !important;
+  }
+  .hero-metrics {
+    grid-column: 2 / 3 !important;
+    grid-row: 1 / 2 !important;
+    margin: 0 !important;
+    padding: 6px 0 !important;
+    gap: 8px !important;
+  }
+  .metric-item strong { font-size: 11.5px !important; }
+  .metric-item span { font-size: 8.2px !important; }
+  .social-row {
+    grid-column: 2 / 3 !important;
+    grid-row: 2 / 3 !important;
+    margin: 0 !important;
+    gap: 5px !important;
+  }
+  .social-link {
+    padding: 3px 7px !important;
+    font-size: 8.6px !important;
   }
   .principles-list {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
+    gap: 7px !important;
+    margin-top: 4px !important;
   }
   .principle-card {
-    padding: 10px 12px !important;
+    padding: 8px 10px !important;
+  }
+  .principle-title { font-size: 10.2px !important; }
+  .principle-body { font-size: 8.8px !important; line-height: 1.4 !important; margin: 3px 0 5px !important; }
+  .evidence-links { gap: 4px !important; }
+  .evidence-jump { font-size: 8px !important; padding: 1.5px 6px !important; }
+
+  /* Career & Projects: Each entry cleanly starts & completes on 1 full page */
+  #career {
+    border-top: 1px solid #cbd5e1 !important;
+    padding-top: 10px !important;
+  }
+  #projects,
+  #background {
+    break-before: page;
+    page-break-before: always;
+    border-top: none !important;
+    padding-top: 0 !important;
   }
   .entry-list {
-    gap: 12px !important;
+    gap: 0 !important;
+  }
+  .entry-row {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding-top: 4px !important;
+    border-top: none !important;
   }
   .entry-row + .entry-row {
-    border-top: 1px solid #cbd5e1 !important;
-    padding-top: 12px !important;
+    break-before: page;
+    page-break-before: always;
+    padding-top: 0 !important;
+    border-top: none !important;
   }
   .entry-left {
     position: static !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
   }
+  .entry-period { font-size: 8.8px !important; margin-bottom: 2px !important; }
+  .entry-title { font-size: 15.5px !important; margin-bottom: 2px !important; }
+  .entry-subtitle { font-size: 9.5px !important; margin-bottom: 5px !important; }
+  .entry-summary { font-size: 9.2px !important; line-height: 1.42 !important; margin-bottom: 5px !important; }
+  .entry-meta-list { margin: 0 0 5px !important; font-size: 8.8px !important; gap: 2px !important; }
+  .entry-links { margin-bottom: 5px !important; gap: 6px !important; }
+  .ext-link { padding: 3px 8px !important; font-size: 8.6px !important; }
+  .chip-group-label { font-size: 8.4px !important; margin-bottom: 4px !important; }
+  .chips { gap: 4px !important; }
+  .chip { font-size: 8.4px !important; padding: 2px 6px !important; }
+
   .entry-right {
-    gap: 8px !important;
+    gap: 7px !important;
   }
   .visual-card {
-    padding: 10px 12px !important;
+    padding: 8px 10px !important;
   }
-  .acc-group {
-    gap: 6px !important;
+  .visual-title {
+    font-size: 8.5px !important;
+    margin-bottom: 6px !important;
   }
-  details.acc > summary {
-    padding: 7px 10px !important;
+  .pipe-step {
+    padding: 6px 8px !important;
   }
-  .acc-body {
-    padding: 0 10px 8px !important;
-  }
-  .section-heading,
-  .timeline-controls,
-  .visual-title,
-  .entry-title,
-  details.acc > summary {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-  /* Keep atomic visual/text units intact without forcing giant page gaps */
-  .principle-card,
-  .shot-figure,
-  .arch-svg,
-  .pipeline,
-  .ev-grid,
-  .ev-card,
-  .metric-banner,
-  .bg-card,
-  .tl-row,
-  .tri-table tr {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-  .bg-grid {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 10px !important;
-  }
+  .pipe-step .step-kicker { font-size: 8px !important; }
+  .pipe-step .step-name { font-size: 9.8px !important; }
+  .pipe-step .step-sub { font-size: 8.4px !important; }
+
+  /* Compact screenshot + SVG so projects with both fit cleanly on 1 page */
   .shot-trigger {
-    max-height: 168px;
+    max-height: 155px;
     background: transparent !important;
     border: none !important;
     text-align: center;
@@ -1543,13 +1593,118 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
   .shot-trigger img {
     width: auto !important;
     max-width: 100% !important;
-    max-height: 168px;
+    max-height: 155px;
     margin: 0 auto;
     border: 1px solid #cbd5e1;
     border-radius: 4px;
   }
+  .shot-caption {
+    margin-top: 4px !important;
+    font-size: 8.3px !important;
+    line-height: 1.38 !important;
+  }
   .arch-svg {
-    max-height: 168px;
+    max-height: 175px;
+  }
+  #career-softbank .arch-svg { max-height: 210px; }
+  #proj-kotohub .shot-trigger,
+  #proj-kotohub .shot-trigger img { max-height: 185px; }
+  #proj-stock-trading .arch-svg { max-height: 220px; }
+  #proj-stock-briefing .shot-trigger,
+  #proj-stock-briefing .shot-trigger img { max-height: 215px; }
+  #proj-record-brief .arch-svg { max-height: 215px; }
+  .mt-sm {
+    margin-top: 6px !important;
+  }
+
+  /* 2-column detail cards for multi-detail entries so everything fits 1 page */
+  .acc-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+  #career-skt .acc-group,
+  #career-softbank .acc-group {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 7px !important;
+    align-items: start;
+  }
+  details.acc {
+    border-top: 1px solid #cbd5e1 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    background: #ffffff !important;
+  }
+  details.acc > summary {
+    padding: 6px 9px !important;
+    font-size: 9.5px !important;
+  }
+  .acc-tag {
+    font-size: 8px !important;
+    padding: 1px 5px !important;
+  }
+  .acc-body {
+    padding: 0 9px 7px !important;
+    font-size: 8.9px !important;
+    line-height: 1.42 !important;
+  }
+  .acc-body p + p {
+    margin-top: 4px !important;
+  }
+  .acc-body ul {
+    gap: 3px !important;
+  }
+  .metric-banner {
+    padding: 5px 8px !important;
+    margin-bottom: 5px !important;
+    font-size: 8.5px !important;
+  }
+  .metric-big {
+    font-size: 10.5px !important;
+  }
+  .ev-grid {
+    gap: 6px !important;
+    margin-top: 5px !important;
+  }
+  .ev-card {
+    padding: 6px 8px !important;
+    font-size: 8.5px !important;
+    line-height: 1.38 !important;
+  }
+  .tri-table {
+    margin-top: 4px !important;
+    font-size: 8.5px !important;
+  }
+  .tri-table th,
+  .tri-table td {
+    padding: 4px 6px !important;
+  }
+  .test-link-row {
+    margin-top: 5px !important;
+    gap: 5px !important;
+  }
+  .test-link {
+    font-size: 8px !important;
+    padding: 1.5px 5px !important;
+  }
+
+  /* Final page: Background + Timeline + Footer all intact together */
+  .bg-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-top: 8px !important;
+  }
+  .bg-card {
+    padding: 10px 12px !important;
+  }
+  #timeline {
+    border-top: 1px solid #cbd5e1 !important;
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+  }
+  .timeline-controls {
+    margin-bottom: 8px !important;
   }
   .tl-row {
     padding-top: 4px !important;
@@ -1558,6 +1713,18 @@ details.acc[open] .acc-plus { transform: rotate(45deg); }
   .site-footer {
     padding: 10px 0 0 !important;
     margin-top: 10px !important;
+  }
+
+  .principle-card,
+  .shot-figure,
+  .arch-svg,
+  .pipeline,
+  .ev-grid,
+  .bg-card,
+  .tl-row,
+  .tri-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   details.acc .acc-plus { display: none; }
 }
