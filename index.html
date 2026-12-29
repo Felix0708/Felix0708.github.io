@@ -751,14 +751,14 @@
           <!-- 02. KOTOHUB -->
           <article class="entry-row" id="proj-kotohub">
             <div class="entry-left">
-              <div class="entry-period">02 · 2026.12 · Live · TypeScript 8,060줄 · 17개 소스/테스트</div>
+              <div class="entry-period">02 · 2026.12 · Live · TypeScript 8,433줄 · 17개 소스/테스트</div>
               <h3 class="entry-title">KotoHub <span style="font-size:15px;font-weight:500;color:var(--ink-muted);">言事 Hub</span></h3>
               <div class="entry-subtitle">SQLite 3.55 WASM 온톨로지 · Force-Directed 네트워크 그래프 · GraphRAG 18케이스 Eval · MCP</div>
               <p class="entry-summary">
-                문서(言·Obsidian)와 실행(事·Linear)을 하나의 Property Graph로 연결하는 Local-First 의사결정 워크스페이스입니다. 브라우저 SQLite 3.55 WASM(<code>WITH RECURSIVE</code> CTE + FTS5)으로 영향도 분석·계보 추적, Obsidian 스타일 Force-Directed 네트워크 그래프(<code>#tag</code> 허브·타입 필터), Kanban DnD, Markdown 미리보기, <code>[[</code> 위키링크 자동완성을 제공하고, 로컬 디스크 <code>kotohub.sqlite</code> 실시간 동기화로 MCP Stdio 서버·로컬 AI 브리지(<code>Ollama · agy · codex · claude</code>)와 단일 DB를 공유합니다.
+                문서(言·Obsidian)와 실행(事·Linear)을 하나의 Property Graph로 연결하는 Local-First 의사결정 워크스페이스입니다. 브라우저 SQLite 3.55 WASM(<code>WITH RECURSIVE</code> CTE + FTS5)으로 영향도 분석·계보 추적, Obsidian 스타일 Force-Directed 네트워크 그래프(<code>#tag</code> 허브·타입 필터), 홈 1줄 Quick Capture 바(접두사·<code>@멘션</code> 자동 연결/Entity 생성·<code>#tag</code>·<code>!우선순위</code>·실시간 미리보기), Kanban DnD, Markdown 미리보기, <code>[[</code> 위키링크 자동완성을 제공하고, 로컬 디스크 <code>kotohub.sqlite</code> 실시간 동기화로 MCP Stdio 서버·로컬 AI 브리지(<code>Ollama · agy · codex · claude</code>)와 단일 DB를 공유합니다.
               </p>
               <ul class="entry-meta-list">
-                <li><strong>검증:</strong> <code>vitest</code> 8 passed (SQLite-WASM 코어 · Stdio MCP E2E · 승인 강제 쓰기) · 18케이스 멀티홉 GraphRAG 정량 벤치마크 · GitHub Actions CI + Pages 자동 배포</li>
+                <li><strong>검증:</strong> <code>vitest</code> 9 passed (SQLite-WASM 코어 · Quick Capture · Stdio MCP E2E · 승인 강제 쓰기) · 18케이스 멀티홉 GraphRAG 정량 벤치마크 · GitHub Actions CI + Pages 자동 배포</li>
               </ul>
               <div class="entry-links">
                 <a class="ext-link live" href="https://felix0708.github.io/kotohub/" target="_blank" rel="noopener noreferrer">
@@ -777,7 +777,7 @@
                 <button class="chip" type="button" aria-expanded="false" data-note="별도 그래프 DB 없이 공식 @sqlite.org/sqlite-wasm 3.55 단일 코어 위에 nodes·edges·append-only events 테이블과 WITH RECURSIVE CTE 영향도 분석·순환 의존성 감지를 구현했습니다.">SQLite 3.55 WASM · CTE</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="SQLite FTS5(BM25) + Dense Vector RRF 하이브리드 검색에 온톨로지 Recursive CTE 그래프 확장을 결합해 18개 멀티홉 시나리오에서 100% Recall을 달성했습니다.">Ontology GraphRAG · FTS5</button>
                 <button class="chip" type="button" aria-expanded="false" data-note="로컬 디스크(~/KotoHub/kotohub.sqlite) 실시간 자동 저장으로 Stdio MCP 서버(검색·영향도·진단·HITL 승인 쓰기) 및 로컬 AI 브리지(Ollama/agy/codex/claude)와 단일 DB를 공유합니다.">MCP Stdio · Local AI Bridge</button>
-                <button class="chip" type="button" aria-expanded="false" data-note="Obsidian 스타일 Force-Directed 네트워크 그래프(#tag 토픽 허브·노드 타입 필터), Kanban 드래그&드롭, Markdown 미리보기, [[ 위키링크 자동완성, IndexedDB 자동 저장, .sqlite/.md 백업·복원을 GitHub Pages 정적 앱으로 배포했습니다.">React · Network Graph · IndexedDB</button>
+                <button class="chip" type="button" aria-expanded="false" data-note="Obsidian 스타일 Force-Directed 네트워크 그래프(#tag 토픽 허브·노드 타입 필터), 홈 1줄 Quick Capture 바(접두사·@멘션 자동 연결/생성·#tag·!우선순위·실시간 미리보기), Kanban 드래그&드롭, Markdown 미리보기, [[ 위키링크 자동완성, IndexedDB 자동 저장, .sqlite/.md 백업·복원을 GitHub Pages 정적 앱으로 배포했습니다.">React · Network Graph · IndexedDB</button>
               </div>
               <div class="chip-note" role="region" aria-live="polite"></div>
             </div>
